@@ -1,4 +1,4 @@
-// Trains one logistic regression per disease and writes it to src/models/<disease>.json.
+// Trains one logistic regression per disease and writes it to backend/models/<disease>.json.
 //   npm run train                      public research datasets (needs internet)
 //   npm run train -- --source=csv      your own files in data-plugins/input/
 //
@@ -6,8 +6,8 @@
 // scored only by models that did not train on it. The shipped model then uses all records.
 import { readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
-import { isMissing, probability } from '../src/models/score.js';
-import { atThreshold } from '../src/models/metrics.js';
+import { isMissing, probability } from '../shared/score.js';
+import { atThreshold, THRESHOLD } from '../shared/metrics.js';
 
 const FOLDS = 5;
 const REPEATS = 5;
@@ -17,7 +17,7 @@ const RATE = 0.5;
 // The Pima dataset writes 0 where a measurement was not taken.
 const ZERO_IS_MISSING = { diabetes: ['glucose', 'bmi', 'bloodPressure', 'skinThickness', 'insulin'] };
 
-const catalog = JSON.parse(await readFile(new URL('../src/data/catalog.json', import.meta.url), 'utf8'));
+const catalog = JSON.parse(await readFile(new URL('../backend/catalog.json', import.meta.url), 'utf8'));
 // Any .mjs file in data-plugins/sources/ is a data source.
 const { values: args } = parseArgs({ options: { source: { type: 'string', default: 'public' } } });
 const source = (await import(new URL(`../data-plugins/sources/${args.source}.mjs`, import.meta.url))).default;
@@ -141,9 +141,9 @@ for (const disease of catalog.filter((d) => available.includes(d.disease_type)))
     inputs,
     evaluation: { records: rows.length, positives, auc: round(auc), scores },
   };
-  await writeFile(new URL(`../src/models/${id}.json`, import.meta.url), JSON.stringify(output) + '\n');
+  await writeFile(new URL(`../backend/models/${id}.json`, import.meta.url), JSON.stringify(output) + '\n');
 
-  const m = atThreshold(scores, 0.5);
+  const m = atThreshold(scores, THRESHOLD);
   const pct = (x) => `${(100 * x).toFixed(1)}%`;
   console.log(
     `${id.padEnd(14)} n=${rows.length} accuracy=${pct(m.accuracy)} (baseline ${pct(m.baseline)}) ` +

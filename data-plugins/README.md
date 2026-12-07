@@ -1,11 +1,9 @@
 # Data plugins
 
-Two independent plug points.
-
-## 1. Training data (`data-plugins/sources/`)
+## Training data (`data-plugins/sources/`)
 
 ```
-source plugin  ->  ml/train.mjs  ->  src/models/<disease>.json
+source plugin  ->  ml/train.mjs  ->  backend/models/<disease>.json
 ```
 
 ```
@@ -25,24 +23,12 @@ export default {
 };
 ```
 
-Keys in `values` must match the field names in `src/data/catalog.json`. A record counts as positive when its
+Keys in `values` must match the field names in `backend/catalog.json`. A record counts as positive when its
 `label` equals `outcome.datasetLabel` there.
 
-A model file contains weights and one held-out score and outcome per record, not the input values. It ships to
-every visitor, so think before training on data that is not public.
-
-## 2. App backend (`src/data/providers/`)
-
-Each file default-exports a `DataProvider` (see `src/data/types.ts`) and is picked up automatically.
-
-| Provider | Used when | Can save predictions |
-| --- | --- | --- |
-| `supabase.ts` | `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set | Yes |
-| `browser.ts` | nothing else is configured | No |
-
-Set `VITE_DATA_PROVIDER=<id>` to force one. To use your own API, add a file with a higher `priority`.
-A provider supplies the form definitions and, if it defines `savePrediction`, a Save button. Predictions
-themselves are always computed in the browser.
+A model file holds weights and one held-out score and outcome per record, not the input values. The scores
+are sent to every visitor, so think before training on data that is not public. Restart the server after
+retraining.
 
 ## Dataset credits
 

@@ -24,3 +24,6 @@ dist-ssr
 
 # private input files for the csv data plugin
 data-plugins/input/
+
+# local database
+backend/data/

@@ -41,9 +41,11 @@ false alarm.
 | Choice | Reason | Cost |
 | --- | --- | --- |
 | Logistic regression | Random forest, gradient boosting and nearest neighbours did no better in cross-validation on any of the four datasets, and each input's effect can be read directly | Cannot learn interactions between inputs |
-| Runs in the browser | No server, no cost, health values never leave the device in the default setup | The model weights are public |
+| Model runs on the server | Saved results cannot be forged by the browser, and the model can change without a new frontend | Needs a running server; values leave the device |
+| SQLite through Node's built-in `node:sqlite` | A real database with nothing to install or pay for | One server only |
+| No accounts | Saving works without a sign-up; a random HttpOnly cookie keeps each browser's history private | Clearing cookies loses the history |
 | Cross-validation | The datasets are small, so one train/test split would swing by several points | |
-| One scoring function for training and the app (`src/models/score.js`) | What is evaluated is what is served | |
+| One scoring function for training and the app (`shared/score.js`) | What is evaluated is what is served | |
 
 ## Limits
 
@@ -53,40 +55,63 @@ false alarm.
 - Which columns to use was chosen by comparing cross-validation scores, so the numbers are slightly optimistic.
 - Probabilities are not separately calibrated.
 - An explanation describes how the model weighs numbers, not what causes disease.
+- Health values are stored unencrypted in the database. Do not use this for real patient data.
+
+## Architecture
+
+```
+frontend/ (React)  --  /api  -->  backend/ (Express)  -->  SQLite (backend/data/app.db)
+        |                              |
+        '------ shared/ ---------------'-- models/*.json <-- ml/train.mjs <-- data-plugins/
+```
+
+| Folder | What is in it |
+| --- | --- |
+| `frontend/` | React, TypeScript, Vite, Tailwind. Talks to the backend only through `src/api.ts` |
+| `backend/` | Express API, input validation, the trained models, storage (`src/db.ts`) and tests |
+| `shared/` | API types and the scoring code used by the backend and by training |
+| `ml/` | Training and evaluation |
+| `data-plugins/` | Swappable training data sources |
+
+## API
+
+| Request | What it does |
+| --- | --- |
+| `GET /api/health` | Liveness check |
+| `GET /api/models` | Form definitions, training ranges and held-out scores |
+| `POST /api/models/:type/estimate` | `{ values }` to probability, verdict and per-input effects. Stores nothing |
+| `GET /api/predictions` | This browser's saved predictions |
+| `POST /api/predictions` | `{ disease_type, values }`; the server works out the result and stores it |
+| `DELETE /api/predictions/:id`, `DELETE /api/predictions` | Delete one, or all |
+
+Inputs are validated against the form definitions, requests are limited to 600 a minute per address, and
+request bodies to 20 KB.
 
 ## Run it
 
-Needs Node 18 or newer.
+Needs Node 22.18 or newer.
 
 ```
 npm install
 npm run dev
 ```
 
+This starts the API on port 3001 and the interface on http://localhost:5173.
+
 | Command | What it does |
 | --- | --- |
-| `npm run train` | Downloads the public datasets, retrains, prints the scores, writes `src/models/*.json` |
-| `npm run typecheck`, `npm run lint`, `npm run build` | Checks and production build |
+| `npm test` | API tests against an in-memory database |
+| `npm run typecheck`, `npm run lint` | Checks |
+| `npm run build` then `npm start` | Production: one server serves the interface and the API |
+| `npm run train` | Downloads the public datasets, retrains, prints the scores, writes `backend/models/*.json` |
 
-To host it, any static host works (build command `npm run build`, output folder `dist`).
+Settings (environment variables): `PORT` (default 3001), `DATABASE_PATH` (default `backend/data/app.db`),
+`NODE_ENV=production` (marks the cookie Secure, so serve it over HTTPS).
 
-## Optional: save predictions to Supabase
+**Hosting:** it needs a host that runs a Node server; a static host is no longer enough. Saved predictions
+survive restarts only if the host keeps the database file on a persistent disk.
 
-Run the SQL files in `supabase/migrations/` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-A "Save this prediction" button then stores the result, including the values entered. The older `disease_info` table is no longer
-read; forms come from `src/data/catalog.json`. This path has not been tested against a live Supabase
-project, and anyone with the public key can still insert rows. Do not use it for real patient data.
-
-## Layout
-
-```
-ml/train.mjs          training and evaluation
-src/models/           trained models (JSON) and scoring code
-src/data/             form definitions and swappable data providers
-data-plugins/         swappable training data sources
-```
-
-Built with React, TypeScript, Vite and Tailwind. Dataset credits are in [data-plugins/README.md](data-plugins/README.md).
+Dataset credits are in [data-plugins/README.md](data-plugins/README.md).
 
 ## Author
 
