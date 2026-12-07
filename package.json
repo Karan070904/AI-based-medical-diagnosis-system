@@ -9,7 +9,6 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "data:fetch": "node data-plugins/fetch.mjs",
     "train": "node ml/train.mjs"
   },
   "dependencies": {

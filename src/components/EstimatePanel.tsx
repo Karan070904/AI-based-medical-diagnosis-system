@@ -24,7 +24,7 @@ export default function EstimatePanel({ disease, values, remaining }: Props) {
       <div>
         <p className="text-6xl font-semibold tracking-tight text-stone-300">––%</p>
         <p className="mt-3 text-sm text-stone-600">
-          Fill in {remaining} more {remaining === 1 ? 'value' : 'values'}, or load a sample record, to see an estimate.
+          Fill in {remaining} more {remaining === 1 ? 'value' : 'values'} to see an estimate.
         </p>
       </div>
     );

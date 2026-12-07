@@ -1,14 +1,13 @@
-// Runs entirely in the browser: no backend, nothing stored.
-// Safe to delete once a real backend is set up.
+// The default: runs entirely in the browser, with no backend and nothing stored.
 import { catalog } from '../catalog';
 import type { DataProvider } from '../types';
 
-const virtualProvider: DataProvider = {
-  id: 'virtual',
+const browserProvider: DataProvider = {
+  id: 'browser',
   label: 'Runs in your browser, nothing is stored',
   priority: 0,
   isAvailable: () => true,
   getDiseases: async () => catalog,
 };
 
-export default virtualProvider;
+export default browserProvider;

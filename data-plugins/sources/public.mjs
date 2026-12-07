@@ -1,5 +1,5 @@
 // De-identified public research datasets, mostly from the UCI Machine Learning Repository.
-import { complete, num, parseCsv, spread } from '../csv-utils.mjs';
+import { complete, num, parseCsv } from '../csv-utils.mjs';
 
 const UCI = 'https://archive.ics.uci.edu/ml/machine-learning-databases';
 const pick = (value, table) => table[value] ?? null;
@@ -64,12 +64,11 @@ const datasets = {
 export default {
   diseases: async () => Object.keys(datasets),
   label: (disease) => datasets[disease].label,
-  async fetch(disease, { limit }) {
+  async fetch(disease) {
     const dataset = datasets[disease];
     if (!dataset) throw new Error('no public dataset configured for this disease');
     const response = await fetch(dataset.url, { signal: AbortSignal.timeout(30_000) });
     if (!response.ok) throw new Error(`HTTP ${response.status} from ${dataset.url}`);
-    const records = parseCsv(await response.text()).map(dataset.map).filter(complete);
-    return spread(records, limit);
+    return parseCsv(await response.text()).map(dataset.map).filter(complete);
   },
 };

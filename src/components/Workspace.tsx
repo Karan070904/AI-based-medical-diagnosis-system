@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { DiseaseInfo } from '../lib/supabase';
-import { loadSamples, SampleSet } from '../data/samples';
 import type { InputData } from '../data/types';
 import { getModel } from '../models';
 import { predict } from '../models/predict';
@@ -11,38 +10,13 @@ import { estimate } from './quality';
 
 export default function Workspace({ disease }: { disease: DiseaseInfo }) {
   const [values, setValues] = useState<InputData>({});
-  const [samples, setSamples] = useState<SampleSet | null>(null);
-  const [sample, setSample] = useState<{ index: number; edited: boolean } | null>(null);
-
-  useEffect(() => {
-    loadSamples(disease.disease_type).then(setSamples);
-  }, [disease.disease_type]);
-
   const { fields } = disease.input_fields;
   const inputs = getModel(disease.disease_type).inputs;
   const groups = [...new Set(fields.map((f) => f.group ?? 'Inputs'))];
   const filled = fields.filter((f) => values[f.name] !== undefined && values[f.name] !== '').length;
   const headline = filled === fields.length ? predict(disease.disease_type, values) : null;
 
-  const loadSample = () => {
-    if (!samples) return;
-    const count = samples.records.length;
-    // Any record except the one already shown.
-    const skip = 1 + Math.floor(Math.random() * Math.max(1, count - 1));
-    const index = sample ? (sample.index + skip) % count : Math.floor(Math.random() * count);
-    setSample({ index, edited: false });
-    setValues(samples.records[index].values);
-  };
-
-  const clear = () => {
-    setSample(null);
-    setValues({});
-  };
-
-  const change = (name: string, value: string | number) => {
-    setSample((s) => s && { ...s, edited: true });
-    setValues((v) => ({ ...v, [name]: value }));
-  };
+  const change = (name: string, value: string | number) => setValues((v) => ({ ...v, [name]: value }));
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
@@ -61,32 +35,15 @@ export default function Workspace({ disease }: { disease: DiseaseInfo }) {
               <span className="mr-1 whitespace-nowrap tabular-nums text-stone-500">
                 {filled} of {fields.length} filled
               </span>
-              {samples && (
-                <button
-                  type="button"
-                  onClick={loadSample}
-                  className="rounded-full bg-stone-900 px-4 py-2 font-medium text-white hover:bg-stone-700"
-                >
-                  Load a sample record
-                </button>
-              )}
               <button
                 type="button"
-                onClick={clear}
+                onClick={() => setValues({})}
                 className="rounded-full border border-stone-300 px-4 py-2 font-medium hover:border-stone-900"
               >
                 Clear
               </button>
             </div>
           </div>
-
-          {samples && sample && (
-            <p className="mt-4 rounded-xl bg-stone-100 px-4 py-3 text-sm text-stone-700">
-              {sample.edited ? 'Edited from a record' : 'A record'} whose outcome in the dataset was{' '}
-              <strong>{samples.records[sample.index].label}</strong>. Source: {samples.source}. The final model
-              trained on all records, including this one.
-            </p>
-          )}
 
           {groups.map((group) => (
             <fieldset key={group} className="mt-8">

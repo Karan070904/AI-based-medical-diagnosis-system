@@ -1,4 +1,4 @@
-// Same in-browser models as demo mode; Supabase only keeps the predictions you choose to save.
+// Models still run in the browser; Supabase only keeps the predictions you choose to save.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { catalog } from '../catalog';
 import type { DataProvider } from '../types';

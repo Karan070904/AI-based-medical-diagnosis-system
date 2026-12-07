@@ -1,10 +1,11 @@
 // Trains one logistic regression per disease and writes it to src/models/<disease>.json.
-//   npm run train        (needs internet to download the public datasets)
+//   npm run train                      public research datasets (needs internet)
+//   npm run train -- --source=csv      your own files in data-plugins/input/
 //
 // Reported scores come from 5-fold cross-validation repeated 5 times: every record is
 // scored only by models that did not train on it. The shipped model then uses all records.
 import { readFile, writeFile } from 'node:fs/promises';
-import source from '../data-plugins/sources/public.mjs';
+import { parseArgs } from 'node:util';
 import { isMissing, probability } from '../src/models/score.js';
 import { atThreshold } from '../src/models/metrics.js';
 
@@ -17,6 +18,11 @@ const RATE = 0.5;
 const ZERO_IS_MISSING = { diabetes: ['glucose', 'bmi', 'bloodPressure', 'skinThickness', 'insulin'] };
 
 const catalog = JSON.parse(await readFile(new URL('../src/data/catalog.json', import.meta.url), 'utf8'));
+// Any .mjs file in data-plugins/sources/ is a data source.
+const { values: args } = parseArgs({ options: { source: { type: 'string', default: 'public' } } });
+const source = (await import(new URL(`../data-plugins/sources/${args.source}.mjs`, import.meta.url))).default;
+const available = await source.diseases();
+if (!available.length) throw new Error(`Source "${args.source}" has no data`);
 const sigmoid = (z) => 1 / (1 + Math.exp(-z));
 const round = (x) => Number(x.toPrecision(6));
 
@@ -106,12 +112,18 @@ function areaUnderCurve(scores) {
   return wins / (positive.length * negative.length);
 }
 
-for (const disease of catalog) {
+for (const disease of catalog.filter((d) => available.includes(d.disease_type))) {
   const id = disease.disease_type;
   const fields = disease.input_fields.fields;
   const zeroFields = ZERO_IS_MISSING[id] ?? [];
-  const records = await source.fetch(id, { limit: Number.MAX_SAFE_INTEGER });
+  const records = await source.fetch(id);
   const rows = records.map((r) => ({ values: r.values, y: r.label === disease.outcome.datasetLabel ? 1 : 0 }));
+
+  const positives = rows.filter((r) => r.y).length;
+  // Cross-validation needs both outcomes in every fold.
+  if (positives < FOLDS || rows.length - positives < FOLDS) {
+    throw new Error(`${id}: need ${FOLDS}+ records of each outcome; positives are labelled "${disease.outcome.datasetLabel}"`);
+  }
 
   seed = 1;
   const scores = crossValidate(rows, fields, zeroFields);
@@ -127,7 +139,7 @@ for (const disease of catalog) {
     dataset: source.label(id),
     intercept: round(model.intercept),
     inputs,
-    evaluation: { records: rows.length, positives: rows.filter((r) => r.y).length, auc: round(auc), scores },
+    evaluation: { records: rows.length, positives, auc: round(auc), scores },
   };
   await writeFile(new URL(`../src/models/${id}.json`, import.meta.url), JSON.stringify(output) + '\n');
 

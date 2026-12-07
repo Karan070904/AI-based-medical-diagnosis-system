@@ -3,7 +3,7 @@ import type { DiseaseInfo } from '../lib/supabase';
 import { percent, summarise } from './quality';
 
 const steps = [
-  ['Enter a record', 'Type values, drag the sliders, or load a real record from the public dataset.'],
+  ['Enter test results', 'Type the values or drag the sliders. The estimate appears once every field is filled.'],
   ['See what moved it', 'Every estimate lists the inputs that pushed it up or down, and by how much.'],
   ['Check the misses', 'Each model reports the cases it missed and the false alarms it raised.'],
 ];

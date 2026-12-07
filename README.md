@@ -3,7 +3,7 @@
 Enter test results for one of four conditions and see three things: the model's estimate, which inputs
 drove it, and how often that model is wrong.
 
-**Educational demo, not a medical device.**
+**For education only. Not a medical device.**
 
 ## Results
 
@@ -65,8 +65,7 @@ npm run dev
 
 | Command | What it does |
 | --- | --- |
-| `npm run train` | Downloads the datasets, retrains, prints the scores, writes `src/models/*.json` |
-| `npm run data:fetch` | Refreshes the sample records behind "Load a sample record" |
+| `npm run train` | Downloads the public datasets, retrains, prints the scores, writes `src/models/*.json` |
 | `npm run typecheck`, `npm run lint`, `npm run build` | Checks and production build |
 
 To host it, any static host works (build command `npm run build`, output folder `dist`).
@@ -84,7 +83,7 @@ project, and anyone with the public key can still insert rows. Do not use it for
 ml/train.mjs          training and evaluation
 src/models/           trained models (JSON) and scoring code
 src/data/             form definitions and swappable data providers
-data-plugins/         dataset sources and sample records
+data-plugins/         swappable training data sources
 ```
 
 Built with React, TypeScript, Vite and Tailwind. Dataset credits are in [data-plugins/README.md](data-plugins/README.md).

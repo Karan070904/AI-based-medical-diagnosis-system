@@ -13,9 +13,3 @@ export function num(cell) {
 }
 
 export const complete = (record) => Object.values(record.values).every((v) => v !== null && v !== undefined);
-
-/** Evenly spaced pick, so a file sorted by class still gives a mix. */
-export function spread(rows, limit) {
-  if (rows.length <= limit) return rows;
-  return Array.from({ length: limit }, (_, i) => rows[Math.floor((i * rows.length) / limit)]);
-}
