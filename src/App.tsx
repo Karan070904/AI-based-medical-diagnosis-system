@@ -1,126 +1,83 @@
-import { useState, useEffect } from 'react';
-import Hero from './components/Hero';
-import DiseaseCard from './components/DiseaseCard';
-import PredictionForm from './components/PredictionForm';
-import ResultDisplay from './components/ResultDisplay';
-import { DiseaseInfo, Prediction } from './lib/supabase';
-import { getDiseases } from './services/diseaseService';
+import { useEffect, useState } from 'react';
+import { Activity } from 'lucide-react';
+import Home from './components/Home';
+import Workspace from './components/Workspace';
 import { dataProvider } from './data';
-import { Loader2 } from 'lucide-react';
+import type { DiseaseInfo } from './lib/supabase';
+import { getDiseases } from './services/diseaseService';
 
-type ViewType = 'home' | 'form' | 'result';
+const currentRoute = () => window.location.hash.replace(/^#\/?/, '');
 
 export default function App() {
-  const [view, setView] = useState<ViewType>('home');
-  const [diseases, setDiseases] = useState<DiseaseInfo[]>([]);
-  const [selectedDisease, setSelectedDisease] = useState<DiseaseInfo | null>(null);
-  const [result, setResult] = useState<Prediction | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [diseases, setDiseases] = useState<DiseaseInfo[] | null>(null);
+  const [route, setRoute] = useState(currentRoute);
 
   useEffect(() => {
-    loadDiseases();
+    getDiseases()
+      .then(setDiseases)
+      .catch((error) => {
+        console.error('Failed to load diseases:', error);
+        setDiseases([]);
+      });
   }, []);
 
-  async function loadDiseases() {
-    try {
-      const data = await getDiseases();
-      setDiseases(data);
-    } catch (error) {
-      console.error('Failed to load diseases:', error);
-    } finally {
-      setLoading(false);
-    }
-  }
+  useEffect(() => {
+    const update = () => {
+      setRoute(currentRoute());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', update);
+    return () => window.removeEventListener('hashchange', update);
+  }, []);
 
-  function handleSelectDisease(disease: DiseaseInfo) {
-    setSelectedDisease(disease);
-    setView('form');
-  }
-
-  function handleResult(prediction: Prediction) {
-    setResult(prediction);
-    setView('result');
-  }
-
-  function handleNewPrediction() {
-    setView('home');
-    setSelectedDisease(null);
-    setResult(null);
-  }
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <Loader2 className="w-12 h-12 text-blue-600 animate-spin mx-auto mb-4" />
-          <p className="text-gray-600">Loading...</p>
-        </div>
-      </div>
-    );
-  }
+  const disease = diseases?.find((d) => d.disease_type === route);
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-sm text-amber-900">
-        {dataProvider.label}. Educational demo, not medical advice.
+    <div className="flex min-h-screen flex-col bg-[#f6f5f1] text-stone-900">
+      <header className="sticky top-0 z-10 border-b border-stone-200 bg-[#f6f5f1]/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-4 py-3 sm:px-6">
+          <a href="#/" className="flex items-center gap-2 font-semibold tracking-tight">
+            <Activity className="h-5 w-5" />
+            Disease Risk Models
+          </a>
+          <nav aria-label="Models" className="-mx-1 flex flex-wrap gap-0.5 text-xs sm:gap-1 sm:text-sm">
+            {diseases?.map((d) => (
+              <a
+                key={d.id}
+                href={`#/${d.disease_type}`}
+                aria-current={d === disease ? 'page' : undefined}
+                className={`whitespace-nowrap rounded-full px-2 py-1.5 sm:px-3 ${
+                  d === disease ? 'bg-stone-900 text-white' : 'text-stone-600 hover:bg-stone-200'
+                }`}
+              >
+                {d.name}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <div className="flex-1">
+        {diseases === null ? (
+          <p className="py-24 text-center text-stone-500">Loading…</p>
+        ) : diseases.length === 0 ? (
+          <p className="py-24 text-center text-stone-600">The models could not be loaded. Reload the page.</p>
+        ) : disease ? (
+          <Workspace key={disease.id} disease={disease} />
+        ) : (
+          <Home diseases={diseases} />
+        )}
       </div>
 
-      {view === 'home' && (
-        <>
-          <Hero />
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold text-gray-900 mb-3">
-                Choose a Disease Type
-              </h2>
-              <p className="text-lg text-gray-600">
-                Each model shows how well it did on records it had not seen
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {diseases.map((disease) => (
-                <DiseaseCard
-                  key={disease.id}
-                  disease={disease}
-                  onSelect={() => handleSelectDisease(disease)}
-                />
-              ))}
-            </div>
-
-            <div className="mt-16 bg-blue-50 border border-blue-100 rounded-2xl p-8 text-center">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                Medical Disclaimer
-              </h3>
-              <p className="text-gray-600 leading-relaxed max-w-3xl mx-auto">
-                These are small statistical models trained on old public datasets, for education only.
-                Results should not be considered as medical diagnosis or advice. Always consult
-                qualified healthcare professionals for proper medical evaluation and treatment.
-              </p>
-            </div>
-          </div>
-        </>
-      )}
-
-      {view === 'form' && selectedDisease && (
-        <div className="py-16 px-4 sm:px-6 lg:px-8">
-          <PredictionForm
-            disease={selectedDisease}
-            onBack={handleNewPrediction}
-            onResult={handleResult}
-          />
+      <footer className="border-t border-stone-200">
+        <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-stone-500 sm:px-6">
+          <p>
+            Small statistical models trained on old public datasets, for education only. Not medical advice or a
+            diagnosis.
+          </p>
+          <p className="mt-1">{dataProvider.label}.</p>
         </div>
-      )}
-
-      {view === 'result' && result && selectedDisease && (
-        <div className="py-16 px-4 sm:px-6 lg:px-8">
-          <ResultDisplay
-            disease={selectedDisease}
-            result={result}
-            onNewPrediction={handleNewPrediction}
-          />
-        </div>
-      )}
+      </footer>
     </div>
   );
 }

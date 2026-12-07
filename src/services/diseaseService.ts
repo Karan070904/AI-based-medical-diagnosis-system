@@ -1,8 +1,8 @@
 import { dataProvider } from '../data';
-import type { DiseaseType } from '../lib/supabase';
-import type { InputData } from '../data/types';
+import type { Prediction } from '../lib/supabase';
 
 export const getDiseases = () => dataProvider.getDiseases();
 
-export const createPrediction = (diseaseType: DiseaseType, input: InputData) =>
-  dataProvider.createPrediction(diseaseType, input);
+export const canSave = Boolean(dataProvider.savePrediction);
+
+export const savePrediction = async (prediction: Prediction) => dataProvider.savePrediction?.(prediction);

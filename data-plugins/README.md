@@ -33,12 +33,14 @@ Keys in `values` must match the field names in `src/data/catalog.json`.
 
 Each file default-exports a `DataProvider` (see `src/data/types.ts`) and is picked up automatically.
 
-| Provider | Used when | Stores data |
+| Provider | Used when | Can save predictions |
 | --- | --- | --- |
 | `supabase.ts` | `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` are set | Yes |
 | `virtual.ts` | nothing else is configured | No |
 
 Set `VITE_DATA_PROVIDER=<id>` to force one. To use your own API, add a file with a higher `priority`.
+A provider supplies the form definitions and, if it defines `savePrediction`, a Save button. Predictions
+themselves are always computed in the browser.
 
 ## Removing the sample data
 

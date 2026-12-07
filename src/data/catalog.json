@@ -15,102 +15,122 @@
         {
           "name": "radiusMean",
           "label": "Radius (mean)",
-          "type": "number"
+          "type": "number",
+          "group": "Average across the cells"
         },
         {
           "name": "textureMean",
           "label": "Texture (mean)",
-          "type": "number"
+          "type": "number",
+          "group": "Average across the cells"
         },
         {
           "name": "perimeterMean",
           "label": "Perimeter (mean)",
-          "type": "number"
+          "type": "number",
+          "group": "Average across the cells"
         },
         {
           "name": "areaMean",
           "label": "Area (mean)",
-          "type": "number"
+          "type": "number",
+          "group": "Average across the cells"
         },
         {
           "name": "smoothnessMean",
           "label": "Smoothness (mean)",
-          "type": "number"
+          "type": "number",
+          "group": "Average across the cells"
         },
         {
           "name": "compactnessMean",
           "label": "Compactness (mean)",
-          "type": "number"
+          "type": "number",
+          "group": "Average across the cells"
         },
         {
           "name": "concavityMean",
           "label": "Concavity (mean)",
-          "type": "number"
+          "type": "number",
+          "group": "Average across the cells"
         },
         {
           "name": "concavePointsMean",
           "label": "Concave points (mean)",
-          "type": "number"
+          "type": "number",
+          "group": "Average across the cells"
         },
         {
           "name": "symmetryMean",
           "label": "Symmetry (mean)",
-          "type": "number"
+          "type": "number",
+          "group": "Average across the cells"
         },
         {
           "name": "fractalDimensionMean",
           "label": "Fractal dimension (mean)",
-          "type": "number"
+          "type": "number",
+          "group": "Average across the cells"
         },
         {
           "name": "radiusWorst",
           "label": "Radius (worst)",
-          "type": "number"
+          "type": "number",
+          "group": "Worst (largest) values"
         },
         {
           "name": "textureWorst",
           "label": "Texture (worst)",
-          "type": "number"
+          "type": "number",
+          "group": "Worst (largest) values"
         },
         {
           "name": "perimeterWorst",
           "label": "Perimeter (worst)",
-          "type": "number"
+          "type": "number",
+          "group": "Worst (largest) values"
         },
         {
           "name": "areaWorst",
           "label": "Area (worst)",
-          "type": "number"
+          "type": "number",
+          "group": "Worst (largest) values"
         },
         {
           "name": "smoothnessWorst",
           "label": "Smoothness (worst)",
-          "type": "number"
+          "type": "number",
+          "group": "Worst (largest) values"
         },
         {
           "name": "compactnessWorst",
           "label": "Compactness (worst)",
-          "type": "number"
+          "type": "number",
+          "group": "Worst (largest) values"
         },
         {
           "name": "concavityWorst",
           "label": "Concavity (worst)",
-          "type": "number"
+          "type": "number",
+          "group": "Worst (largest) values"
         },
         {
           "name": "concavePointsWorst",
           "label": "Concave points (worst)",
-          "type": "number"
+          "type": "number",
+          "group": "Worst (largest) values"
         },
         {
           "name": "symmetryWorst",
           "label": "Symmetry (worst)",
-          "type": "number"
+          "type": "number",
+          "group": "Worst (largest) values"
         },
         {
           "name": "fractalDimensionWorst",
           "label": "Fractal dimension (worst)",
-          "type": "number"
+          "type": "number",
+          "group": "Worst (largest) values"
         }
       ]
     }
@@ -129,56 +149,64 @@
     "input_fields": {
       "fields": [
         {
-          "name": "glucose",
-          "label": "Glucose (2h tolerance test)",
-          "type": "number",
-          "unit": "mg/dL",
-          "hint": "Enter 0 if not measured"
-        },
-        {
           "name": "bmi",
           "label": "BMI",
           "type": "number",
           "unit": "kg/m²",
-          "hint": "Enter 0 if not measured"
+          "hint": "Enter 0 if not measured",
+          "group": "Patient"
         },
         {
           "name": "age",
           "label": "Age",
           "type": "number",
-          "unit": "years"
+          "unit": "years",
+          "group": "Patient"
         },
         {
           "name": "pregnancies",
           "label": "Pregnancies",
-          "type": "number"
+          "type": "number",
+          "group": "Patient"
+        },
+        {
+          "name": "dpf",
+          "label": "Diabetes pedigree function",
+          "type": "number",
+          "hint": "Family history score, usually 0.1 to 2.5",
+          "group": "Patient"
+        },
+        {
+          "name": "glucose",
+          "label": "Glucose (2h tolerance test)",
+          "type": "number",
+          "unit": "mg/dL",
+          "hint": "Enter 0 if not measured",
+          "group": "Measurements"
         },
         {
           "name": "bloodPressure",
           "label": "Diastolic blood pressure",
           "type": "number",
           "unit": "mm Hg",
-          "hint": "Enter 0 if not measured"
+          "hint": "Enter 0 if not measured",
+          "group": "Measurements"
         },
         {
           "name": "skinThickness",
           "label": "Triceps skin fold",
           "type": "number",
           "unit": "mm",
-          "hint": "Enter 0 if not measured"
+          "hint": "Enter 0 if not measured",
+          "group": "Measurements"
         },
         {
           "name": "insulin",
           "label": "Insulin (2h)",
           "type": "number",
           "unit": "µU/mL",
-          "hint": "Enter 0 if not measured"
-        },
-        {
-          "name": "dpf",
-          "label": "Diabetes pedigree function",
-          "type": "number",
-          "hint": "Family history score, usually 0.1 to 2.5"
+          "hint": "Enter 0 if not measured",
+          "group": "Measurements"
         }
       ]
     }
@@ -200,7 +228,8 @@
           "name": "age",
           "label": "Age",
           "type": "number",
-          "unit": "years"
+          "unit": "years",
+          "group": "Patient"
         },
         {
           "name": "sex",
@@ -209,7 +238,8 @@
           "options": [
             "Male",
             "Female"
-          ]
+          ],
+          "group": "Patient"
         },
         {
           "name": "chestPain",
@@ -220,19 +250,22 @@
             "Atypical Angina",
             "Non-anginal Pain",
             "Asymptomatic"
-          ]
+          ],
+          "group": "Patient"
         },
         {
           "name": "restingBP",
           "label": "Resting blood pressure",
           "type": "number",
-          "unit": "mm Hg"
+          "unit": "mm Hg",
+          "group": "At rest"
         },
         {
           "name": "cholesterol",
           "label": "Cholesterol",
           "type": "number",
-          "unit": "mg/dL"
+          "unit": "mg/dL",
+          "group": "At rest"
         },
         {
           "name": "highFastingSugar",
@@ -241,7 +274,8 @@
           "options": [
             "No",
             "Yes"
-          ]
+          ],
+          "group": "At rest"
         },
         {
           "name": "restingEcg",
@@ -251,13 +285,15 @@
             "Normal",
             "ST-T abnormality",
             "Left ventricular hypertrophy"
-          ]
+          ],
+          "group": "At rest"
         },
         {
           "name": "maxHeartRate",
           "label": "Max heart rate",
           "type": "number",
-          "unit": "bpm"
+          "unit": "bpm",
+          "group": "Exercise and imaging"
         },
         {
           "name": "exerciseAngina",
@@ -266,13 +302,15 @@
           "options": [
             "No",
             "Yes"
-          ]
+          ],
+          "group": "Exercise and imaging"
         },
         {
           "name": "stDepression",
           "label": "ST depression during exercise",
           "type": "number",
-          "unit": "mm"
+          "unit": "mm",
+          "group": "Exercise and imaging"
         },
         {
           "name": "stSlope",
@@ -282,13 +320,15 @@
             "Upsloping",
             "Flat",
             "Downsloping"
-          ]
+          ],
+          "group": "Exercise and imaging"
         },
         {
           "name": "majorVessels",
           "label": "Major vessels seen on fluoroscopy",
           "type": "number",
-          "unit": "0 to 3"
+          "unit": "0 to 3",
+          "group": "Exercise and imaging"
         },
         {
           "name": "thal",
@@ -298,7 +338,8 @@
             "Normal",
             "Fixed defect",
             "Reversible defect"
-          ]
+          ],
+          "group": "Exercise and imaging"
         }
       ]
     }
@@ -320,7 +361,8 @@
           "name": "age",
           "label": "Age",
           "type": "number",
-          "unit": "years"
+          "unit": "years",
+          "group": "Patient"
         },
         {
           "name": "gender",
@@ -329,54 +371,63 @@
           "options": [
             "Male",
             "Female"
-          ]
+          ],
+          "group": "Patient"
         },
         {
           "name": "totalBilirubin",
           "label": "Total bilirubin",
           "type": "number",
-          "unit": "mg/dL"
+          "unit": "mg/dL",
+          "group": "Bilirubin and enzymes"
         },
         {
           "name": "directBilirubin",
           "label": "Direct bilirubin",
           "type": "number",
-          "unit": "mg/dL"
+          "unit": "mg/dL",
+          "group": "Bilirubin and enzymes"
         },
         {
           "name": "alkalinePhosphotase",
           "label": "Alkaline phosphatase",
           "type": "number",
-          "unit": "IU/L"
+          "unit": "IU/L",
+          "group": "Bilirubin and enzymes"
         },
         {
           "name": "sgpt",
           "label": "SGPT (ALT)",
           "type": "number",
-          "unit": "IU/L"
+          "unit": "IU/L",
+          "group": "Bilirubin and enzymes"
         },
         {
           "name": "sgot",
           "label": "SGOT (AST)",
           "type": "number",
-          "unit": "IU/L"
+          "unit": "IU/L",
+          "group": "Bilirubin and enzymes"
         },
         {
           "name": "totalProteins",
           "label": "Total proteins",
           "type": "number",
-          "unit": "g/dL"
+          "unit": "g/dL",
+          "group": "Proteins"
         },
         {
           "name": "albumin",
           "label": "Albumin",
           "type": "number",
-          "unit": "g/dL"
+          "unit": "g/dL",
+          "group": "Proteins"
         },
         {
           "name": "agRatio",
           "label": "Albumin to globulin ratio",
-          "type": "number"
+          "type": "number",
+          "group": "Proteins"
         }
       ]
     }

@@ -27,6 +27,7 @@ A bare "High risk, 87% confident" gives a reader nothing to judge it by. This ap
 that come next: *why did it say that*, and *how far should I believe it?*
 
 - **Why:** each result lists the inputs that raised or lowered the probability the most.
+- **What if:** drag any input's slider and the estimate and its reasons update as you go.
 - **How far:** every model shows its accuracy next to the guessing baseline, the cases it missed and its
   false alarms. A slider shows how those change with the decision threshold.
 - **When not to:** the app warns when a value is outside the training data or was filled in, and says who
@@ -65,7 +66,7 @@ npm run dev
 | Command | What it does |
 | --- | --- |
 | `npm run train` | Downloads the datasets, retrains, prints the scores, writes `src/models/*.json` |
-| `npm run data:fetch` | Refreshes the sample records behind "Load sample record" |
+| `npm run data:fetch` | Refreshes the sample records behind "Load a sample record" |
 | `npm run typecheck`, `npm run lint`, `npm run build` | Checks and production build |
 
 To host it, any static host works (build command `npm run build`, output folder `dist`).
@@ -73,7 +74,7 @@ To host it, any static host works (build command `npm run build`, output folder 
 ## Optional: save predictions to Supabase
 
 Run the SQL files in `supabase/migrations/` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
-Predictions, including the values entered, are then stored. The older `disease_info` table is no longer
+A "Save this prediction" button then stores the result, including the values entered. The older `disease_info` table is no longer
 read; forms come from `src/data/catalog.json`. This path has not been tested against a live Supabase
 project, and anyone with the public key can still insert rows. Do not use it for real patient data.
 

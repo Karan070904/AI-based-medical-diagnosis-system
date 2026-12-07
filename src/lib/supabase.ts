@@ -5,6 +5,8 @@ export interface FormField {
   label: string;
   type: string;
   unit?: string;
+  /** Heading the field is listed under in the form. */
+  group?: string;
   hint?: string;
   options?: string[];
 }
