@@ -1,6 +1,6 @@
 # Data plugins
 
-Two independent plug points. Neither one trains or runs a model: predictions are still simulated.
+Two independent plug points. `ml/train.mjs` also downloads its training data through `sources/public.mjs`.
 
 ## 1. Sample records (`data-plugins/`)
 
@@ -12,10 +12,8 @@ source plugin  ->  fetch.mjs  ->  public/sample-data/<disease>.json  ->  "Load s
 npm run data:fetch                                    # public research datasets
 npm run data:fetch -- --source=synthetic              # random records, offline
 npm run data:fetch -- --source=csv                    # data-plugins/input/<disease>.csv
-npm run data:fetch -- --source=synthetic --disease=kidney_disease --limit=10
+npm run data:fetch -- --source=synthetic --disease=diabetes --limit=10
 ```
-
-Kidney disease has no public source configured, so fill it with `synthetic` or `csv`.
 
 **Add a source:** create `sources/myname.mjs` with a default export:
 
@@ -27,7 +25,7 @@ export default {
 };
 ```
 
-Keys in `values` must match the field names in `disease_info.input_fields`.
+Keys in `values` must match the field names in `src/data/catalog.json`.
 
 **Privacy:** everything in `public/` is downloadable by anyone. Only use public or synthetic data.
 
@@ -44,11 +42,11 @@ Set `VITE_DATA_PROVIDER=<id>` to force one. To use your own API, add a file with
 
 ## Removing the sample data
 
-Delete `data-plugins/` and `public/sample-data/`, and remove the `data:fetch` line in `package.json`.
-The app still builds and runs; the sample button disappears.
+Delete `public/sample-data/` and the app hides the sample button. To drop the sources as well, delete
+`data-plugins/` and the `data:fetch` line in `package.json`. The trained models keep working, but
+`npm run train` needs `sources/public.mjs`, or your own replacement for it.
 
-To also remove demo mode, delete `src/data/providers/virtual.ts` and `src/data/virtual-catalog.json`.
-(`sources/synthetic.mjs` reads that catalog, so remove it too if you keep the other sources.)
+To also remove demo mode, delete `src/data/providers/virtual.ts`.
 
 ## Dataset credits
 

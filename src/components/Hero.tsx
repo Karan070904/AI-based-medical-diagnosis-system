@@ -15,26 +15,26 @@ export default function Hero() {
           </div>
 
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 tracking-tight">
-            Medical Diagnosis
-            <span className="block text-blue-600 mt-2">Powered by AI</span>
+            Disease Risk Models
+            <span className="block text-blue-600 mt-2">That Show Their Work</span>
           </h1>
 
           <p className="text-xl sm:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto leading-relaxed">
-            Advanced machine learning models for accurate disease prediction and early detection
+            Enter test results, see what drove the estimate, and check how often the model is wrong
           </p>
 
           <div className="flex flex-wrap justify-center gap-8 text-sm text-gray-600">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-green-500 rounded-full" />
-              <span>98.25% Accuracy</span>
+              <span>Trained on public datasets</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-blue-500 rounded-full" />
-              <span>7 Disease Types</span>
+              <span>4 conditions</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-purple-500 rounded-full" />
-              <span>Instant Results</span>
+              <span>Runs in your browser</span>
             </div>
           </div>
         </div>

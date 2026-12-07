@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import Hero from './components/Hero';
 import DiseaseCard from './components/DiseaseCard';
 import PredictionForm from './components/PredictionForm';
-import ImagePredictionForm from './components/ImagePredictionForm';
 import ResultDisplay from './components/ResultDisplay';
 import { DiseaseInfo, Prediction } from './lib/supabase';
 import { getDiseases } from './services/diseaseService';
@@ -63,7 +62,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-sm text-amber-900">
-        {dataProvider.label}. Predictions are simulated, not from a trained model.
+        {dataProvider.label}. Educational demo, not medical advice.
       </div>
 
       {view === 'home' && (
@@ -75,7 +74,7 @@ export default function App() {
                 Choose a Disease Type
               </h2>
               <p className="text-lg text-gray-600">
-                Select a condition to begin your health assessment
+                Each model shows how well it did on records it had not seen
               </p>
             </div>
 
@@ -94,7 +93,7 @@ export default function App() {
                 Medical Disclaimer
               </h3>
               <p className="text-gray-600 leading-relaxed max-w-3xl mx-auto">
-                This tool provides AI-powered health predictions for educational purposes only.
+                These are small statistical models trained on old public datasets, for education only.
                 Results should not be considered as medical diagnosis or advice. Always consult
                 qualified healthcare professionals for proper medical evaluation and treatment.
               </p>
@@ -105,24 +104,18 @@ export default function App() {
 
       {view === 'form' && selectedDisease && (
         <div className="py-16 px-4 sm:px-6 lg:px-8">
-          {selectedDisease.supports_image ? (
-            <ImagePredictionForm
-              disease={selectedDisease}
-              onBack={handleNewPrediction}
-            />
-          ) : (
-            <PredictionForm
-              disease={selectedDisease}
-              onBack={handleNewPrediction}
-              onResult={handleResult}
-            />
-          )}
+          <PredictionForm
+            disease={selectedDisease}
+            onBack={handleNewPrediction}
+            onResult={handleResult}
+          />
         </div>
       )}
 
-      {view === 'result' && result && (
+      {view === 'result' && result && selectedDisease && (
         <div className="py-16 px-4 sm:px-6 lg:px-8">
           <ResultDisplay
+            disease={selectedDisease}
             result={result}
             onNewPrediction={handleNewPrediction}
           />

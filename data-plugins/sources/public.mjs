@@ -24,7 +24,12 @@ const datasets = {
         age: num(r[0]),
         sex: pick(num(r[1]), { 0: 'Female', 1: 'Male' }),
         chestPain: pick(num(r[2]), { 1: 'Typical Angina', 2: 'Atypical Angina', 3: 'Non-anginal Pain', 4: 'Asymptomatic' }),
-        restingBP: num(r[3]), cholesterol: num(r[4]), maxHeartRate: num(r[7]),
+        restingBP: num(r[3]), cholesterol: num(r[4]),
+        highFastingSugar: pick(num(r[5]), { 0: 'No', 1: 'Yes' }),
+        restingEcg: pick(num(r[6]), { 0: 'Normal', 1: 'ST-T abnormality', 2: 'Left ventricular hypertrophy' }),
+        maxHeartRate: num(r[7]), exerciseAngina: pick(num(r[8]), { 0: 'No', 1: 'Yes' }),
+        stDepression: num(r[9]), stSlope: pick(num(r[10]), { 1: 'Upsloping', 2: 'Flat', 3: 'Downsloping' }),
+        majorVessels: num(r[11]), thal: pick(num(r[12]), { 3: 'Normal', 6: 'Fixed defect', 7: 'Reversible defect' }),
       },
       label: num(r[13]) > 0 ? 'heart disease' : 'no heart disease',
     }),
@@ -32,11 +37,13 @@ const datasets = {
   breast_cancer: {
     label: 'UCI Breast Cancer Wisconsin (Diagnostic)',
     url: `${UCI}/breast-cancer-wisconsin/wdbc.data`,
+    // 10 cell measurements: means are in columns 2-11, "worst" values in 22-31.
     map: (r) => ({
-      values: {
-        radiusMean: num(r[2]), textureMean: num(r[3]), perimeterMean: num(r[4]),
-        areaMean: num(r[5]), smoothnessMean: num(r[6]), compactnessMean: num(r[7]),
-      },
+      values: Object.fromEntries(
+        ['radius', 'texture', 'perimeter', 'area', 'smoothness', 'compactness', 'concavity',
+          'concavePoints', 'symmetry', 'fractalDimension']
+          .flatMap((name, i) => [[`${name}Mean`, num(r[2 + i])], [`${name}Worst`, num(r[22 + i])]]),
+      ),
       label: r[1] === 'M' ? 'malignant' : 'benign',
     }),
   },
@@ -47,6 +54,7 @@ const datasets = {
       values: {
         age: num(r[0]), gender: r[1], totalBilirubin: num(r[2]), directBilirubin: num(r[3]),
         alkalinePhosphotase: num(r[4]), sgpt: num(r[5]), sgot: num(r[6]),
+        totalProteins: num(r[7]), albumin: num(r[8]), agRatio: num(r[9]),
       },
       label: r[10] === '1' ? 'liver patient' : 'not a liver patient',
     }),

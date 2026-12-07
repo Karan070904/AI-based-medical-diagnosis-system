@@ -1,5 +1,4 @@
 import type { DiseaseInfo, DiseaseType, Prediction } from '../lib/supabase';
-import type { AnalysisResult } from '../../supabase/functions/analyze-xray/analyze';
 
 export type InputData = Record<string, string | number>;
 
@@ -19,5 +18,4 @@ export interface DataProvider {
   isAvailable(): boolean;
   getDiseases(): Promise<DiseaseInfo[]>;
   createPrediction(diseaseType: DiseaseType, input: InputData): Promise<Prediction>;
-  analyzeImage(file: File): Promise<AnalysisResult>;
 }

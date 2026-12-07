@@ -1,6 +1,6 @@
 {
   "source": "UCI Heart Disease (Cleveland)",
-  "fetchedAt": "2026-12-07T08:57:09.674Z",
+  "fetchedAt": "2026-12-07T12:49:33.226Z",
   "records": [
     {
       "values": {
@@ -9,86 +9,142 @@
         "chestPain": "Typical Angina",
         "restingBP": 145,
         "cholesterol": 233,
-        "maxHeartRate": 150
+        "highFastingSugar": "Yes",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 150,
+        "exerciseAngina": "No",
+        "stDepression": 2.3,
+        "stSlope": "Downsloping",
+        "majorVessels": 0,
+        "thal": "Fixed defect"
       },
       "label": "no heart disease"
     },
     {
       "values": {
         "age": 56,
-        "sex": "Male",
-        "chestPain": "Non-anginal Pain",
-        "restingBP": 130,
-        "cholesterol": 256,
-        "maxHeartRate": 142
-      },
-      "label": "heart disease"
-    },
-    {
-      "values": {
-        "age": 60,
-        "sex": "Male",
-        "chestPain": "Asymptomatic",
-        "restingBP": 130,
-        "cholesterol": 206,
-        "maxHeartRate": 132
-      },
-      "label": "heart disease"
-    },
-    {
-      "values": {
-        "age": 43,
-        "sex": "Male",
-        "chestPain": "Asymptomatic",
-        "restingBP": 120,
-        "cholesterol": 177,
-        "maxHeartRate": 120
-      },
-      "label": "heart disease"
-    },
-    {
-      "values": {
-        "age": 65,
         "sex": "Female",
-        "chestPain": "Non-anginal Pain",
+        "chestPain": "Atypical Angina",
         "restingBP": 140,
-        "cholesterol": 417,
-        "maxHeartRate": 157
+        "cholesterol": 294,
+        "highFastingSugar": "No",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 153,
+        "exerciseAngina": "No",
+        "stDepression": 1.3,
+        "stSlope": "Flat",
+        "majorVessels": 0,
+        "thal": "Normal"
       },
       "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 58,
+        "sex": "Male",
+        "chestPain": "Non-anginal Pain",
+        "restingBP": 132,
+        "cholesterol": 224,
+        "highFastingSugar": "No",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 173,
+        "exerciseAngina": "No",
+        "stDepression": 3.2,
+        "stSlope": "Upsloping",
+        "majorVessels": 2,
+        "thal": "Reversible defect"
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 42,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 140,
+        "cholesterol": 226,
+        "highFastingSugar": "No",
+        "restingEcg": "Normal",
+        "maxHeartRate": 178,
+        "exerciseAngina": "No",
+        "stDepression": 0,
+        "stSlope": "Upsloping",
+        "majorVessels": 0,
+        "thal": "Normal"
+      },
+      "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 50,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 150,
+        "cholesterol": 243,
+        "highFastingSugar": "No",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 128,
+        "exerciseAngina": "No",
+        "stDepression": 2.6,
+        "stSlope": "Flat",
+        "majorVessels": 0,
+        "thal": "Reversible defect"
+      },
+      "label": "heart disease"
     },
     {
       "values": {
         "age": 51,
-        "sex": "Female",
-        "chestPain": "Asymptomatic",
-        "restingBP": 130,
-        "cholesterol": 305,
-        "maxHeartRate": 142
-      },
-      "label": "heart disease"
-    },
-    {
-      "values": {
-        "age": 62,
         "sex": "Male",
-        "chestPain": "Asymptomatic",
-        "restingBP": 120,
-        "cholesterol": 267,
-        "maxHeartRate": 99
-      },
-      "label": "heart disease"
-    },
-    {
-      "values": {
-        "age": 52,
-        "sex": "Male",
-        "chestPain": "Atypical Angina",
-        "restingBP": 120,
-        "cholesterol": 325,
-        "maxHeartRate": 172
+        "chestPain": "Typical Angina",
+        "restingBP": 125,
+        "cholesterol": 213,
+        "highFastingSugar": "No",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 125,
+        "exerciseAngina": "Yes",
+        "stDepression": 1.4,
+        "stSlope": "Upsloping",
+        "majorVessels": 1,
+        "thal": "Normal"
       },
       "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 67,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 125,
+        "cholesterol": 254,
+        "highFastingSugar": "Yes",
+        "restingEcg": "Normal",
+        "maxHeartRate": 163,
+        "exerciseAngina": "No",
+        "stDepression": 0.2,
+        "stSlope": "Flat",
+        "majorVessels": 2,
+        "thal": "Reversible defect"
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 68,
+        "sex": "Male",
+        "chestPain": "Non-anginal Pain",
+        "restingBP": 180,
+        "cholesterol": 274,
+        "highFastingSugar": "Yes",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 150,
+        "exerciseAngina": "Yes",
+        "stDepression": 1.6,
+        "stSlope": "Flat",
+        "majorVessels": 0,
+        "thal": "Reversible defect"
+      },
+      "label": "heart disease"
     },
     {
       "values": {
@@ -97,29 +153,50 @@
         "chestPain": "Asymptomatic",
         "restingBP": 110,
         "cholesterol": 239,
-        "maxHeartRate": 142
+        "highFastingSugar": "No",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 142,
+        "exerciseAngina": "Yes",
+        "stDepression": 1.2,
+        "stSlope": "Flat",
+        "majorVessels": 1,
+        "thal": "Reversible defect"
       },
       "label": "heart disease"
     },
     {
       "values": {
-        "age": 39,
+        "age": 57,
+        "sex": "Male",
+        "chestPain": "Non-anginal Pain",
+        "restingBP": 128,
+        "cholesterol": 229,
+        "highFastingSugar": "No",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 150,
+        "exerciseAngina": "No",
+        "stDepression": 0.4,
+        "stSlope": "Flat",
+        "majorVessels": 1,
+        "thal": "Reversible defect"
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 65,
         "sex": "Male",
         "chestPain": "Asymptomatic",
-        "restingBP": 118,
-        "cholesterol": 219,
-        "maxHeartRate": 140
-      },
-      "label": "heart disease"
-    },
-    {
-      "values": {
-        "age": 63,
-        "sex": "Female",
-        "chestPain": "Asymptomatic",
-        "restingBP": 150,
-        "cholesterol": 407,
-        "maxHeartRate": 154
+        "restingBP": 135,
+        "cholesterol": 254,
+        "highFastingSugar": "No",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 127,
+        "exerciseAngina": "No",
+        "stDepression": 2.8,
+        "stSlope": "Flat",
+        "majorVessels": 1,
+        "thal": "Reversible defect"
       },
       "label": "heart disease"
     },
@@ -127,54 +204,89 @@
       "values": {
         "age": 51,
         "sex": "Male",
-        "chestPain": "Asymptomatic",
-        "restingBP": 140,
-        "cholesterol": 261,
-        "maxHeartRate": 186
+        "chestPain": "Non-anginal Pain",
+        "restingBP": 94,
+        "cholesterol": 227,
+        "highFastingSugar": "No",
+        "restingEcg": "Normal",
+        "maxHeartRate": 154,
+        "exerciseAngina": "Yes",
+        "stDepression": 0,
+        "stSlope": "Upsloping",
+        "majorVessels": 1,
+        "thal": "Reversible defect"
       },
       "label": "no heart disease"
     },
     {
       "values": {
-        "age": 47,
+        "age": 64,
         "sex": "Male",
         "chestPain": "Non-anginal Pain",
-        "restingBP": 108,
-        "cholesterol": 243,
-        "maxHeartRate": 152
+        "restingBP": 125,
+        "cholesterol": 309,
+        "highFastingSugar": "No",
+        "restingEcg": "Normal",
+        "maxHeartRate": 131,
+        "exerciseAngina": "Yes",
+        "stDepression": 1.8,
+        "stSlope": "Flat",
+        "majorVessels": 0,
+        "thal": "Reversible defect"
       },
       "label": "heart disease"
     },
     {
       "values": {
-        "age": 58,
+        "age": 70,
         "sex": "Male",
         "chestPain": "Asymptomatic",
-        "restingBP": 125,
-        "cholesterol": 300,
-        "maxHeartRate": 171
+        "restingBP": 130,
+        "cholesterol": 322,
+        "highFastingSugar": "No",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 109,
+        "exerciseAngina": "No",
+        "stDepression": 2.4,
+        "stSlope": "Flat",
+        "majorVessels": 3,
+        "thal": "Normal"
       },
       "label": "heart disease"
     },
     {
       "values": {
-        "age": 45,
-        "sex": "Female",
-        "chestPain": "Atypical Angina",
-        "restingBP": 112,
-        "cholesterol": 160,
-        "maxHeartRate": 138
+        "age": 35,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 126,
+        "cholesterol": 282,
+        "highFastingSugar": "No",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 156,
+        "exerciseAngina": "Yes",
+        "stDepression": 0,
+        "stSlope": "Upsloping",
+        "majorVessels": 0,
+        "thal": "Reversible defect"
       },
-      "label": "no heart disease"
+      "label": "heart disease"
     },
     {
       "values": {
-        "age": 56,
-        "sex": "Female",
+        "age": 48,
+        "sex": "Male",
         "chestPain": "Asymptomatic",
-        "restingBP": 134,
-        "cholesterol": 409,
-        "maxHeartRate": 150
+        "restingBP": 124,
+        "cholesterol": 274,
+        "highFastingSugar": "No",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 166,
+        "exerciseAngina": "No",
+        "stDepression": 0.5,
+        "stSlope": "Flat",
+        "majorVessels": 0,
+        "thal": "Reversible defect"
       },
       "label": "heart disease"
     },
@@ -185,86 +297,142 @@
         "chestPain": "Asymptomatic",
         "restingBP": 138,
         "cholesterol": 294,
-        "maxHeartRate": 106
+        "highFastingSugar": "Yes",
+        "restingEcg": "Normal",
+        "maxHeartRate": 106,
+        "exerciseAngina": "No",
+        "stDepression": 1.9,
+        "stSlope": "Flat",
+        "majorVessels": 3,
+        "thal": "Normal"
       },
       "label": "heart disease"
-    },
-    {
-      "values": {
-        "age": 58,
-        "sex": "Male",
-        "chestPain": "Asymptomatic",
-        "restingBP": 128,
-        "cholesterol": 259,
-        "maxHeartRate": 130
-      },
-      "label": "heart disease"
-    },
-    {
-      "values": {
-        "age": 64,
-        "sex": "Female",
-        "chestPain": "Asymptomatic",
-        "restingBP": 130,
-        "cholesterol": 303,
-        "maxHeartRate": 122
-      },
-      "label": "no heart disease"
-    },
-    {
-      "values": {
-        "age": 52,
-        "sex": "Female",
-        "chestPain": "Non-anginal Pain",
-        "restingBP": 136,
-        "cholesterol": 196,
-        "maxHeartRate": 169
-      },
-      "label": "no heart disease"
-    },
-    {
-      "values": {
-        "age": 49,
-        "sex": "Female",
-        "chestPain": "Asymptomatic",
-        "restingBP": 130,
-        "cholesterol": 269,
-        "maxHeartRate": 163
-      },
-      "label": "no heart disease"
     },
     {
       "values": {
         "age": 43,
         "sex": "Male",
         "chestPain": "Asymptomatic",
-        "restingBP": 115,
-        "cholesterol": 303,
-        "maxHeartRate": 181
+        "restingBP": 110,
+        "cholesterol": 211,
+        "highFastingSugar": "No",
+        "restingEcg": "Normal",
+        "maxHeartRate": 161,
+        "exerciseAngina": "No",
+        "stDepression": 0,
+        "stSlope": "Upsloping",
+        "majorVessels": 0,
+        "thal": "Reversible defect"
       },
       "label": "no heart disease"
     },
     {
       "values": {
-        "age": 52,
+        "age": 46,
+        "sex": "Female",
+        "chestPain": "Atypical Angina",
+        "restingBP": 105,
+        "cholesterol": 204,
+        "highFastingSugar": "No",
+        "restingEcg": "Normal",
+        "maxHeartRate": 172,
+        "exerciseAngina": "No",
+        "stDepression": 0,
+        "stSlope": "Upsloping",
+        "majorVessels": 0,
+        "thal": "Normal"
+      },
+      "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 54,
         "sex": "Male",
         "chestPain": "Asymptomatic",
-        "restingBP": 128,
-        "cholesterol": 204,
-        "maxHeartRate": 156
+        "restingBP": 110,
+        "cholesterol": 206,
+        "highFastingSugar": "No",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 108,
+        "exerciseAngina": "Yes",
+        "stDepression": 0,
+        "stSlope": "Flat",
+        "majorVessels": 1,
+        "thal": "Normal"
       },
       "label": "heart disease"
     },
     {
       "values": {
-        "age": 57,
+        "age": 41,
         "sex": "Male",
         "chestPain": "Atypical Angina",
-        "restingBP": 154,
-        "cholesterol": 232,
-        "maxHeartRate": 164
+        "restingBP": 110,
+        "cholesterol": 235,
+        "highFastingSugar": "No",
+        "restingEcg": "Normal",
+        "maxHeartRate": 153,
+        "exerciseAngina": "No",
+        "stDepression": 0,
+        "stSlope": "Upsloping",
+        "majorVessels": 0,
+        "thal": "Normal"
+      },
+      "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 64,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 128,
+        "cholesterol": 263,
+        "highFastingSugar": "No",
+        "restingEcg": "Normal",
+        "maxHeartRate": 105,
+        "exerciseAngina": "Yes",
+        "stDepression": 0.2,
+        "stSlope": "Flat",
+        "majorVessels": 1,
+        "thal": "Reversible defect"
+      },
+      "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 61,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 138,
+        "cholesterol": 166,
+        "highFastingSugar": "No",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 125,
+        "exerciseAngina": "Yes",
+        "stDepression": 3.6,
+        "stSlope": "Flat",
+        "majorVessels": 1,
+        "thal": "Normal"
       },
       "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 39,
+        "sex": "Female",
+        "chestPain": "Non-anginal Pain",
+        "restingBP": 138,
+        "cholesterol": 220,
+        "highFastingSugar": "No",
+        "restingEcg": "Normal",
+        "maxHeartRate": 152,
+        "exerciseAngina": "No",
+        "stDepression": 0,
+        "stSlope": "Flat",
+        "majorVessels": 0,
+        "thal": "Normal"
+      },
+      "label": "no heart disease"
     },
     {
       "values": {
@@ -273,7 +441,14 @@
         "chestPain": "Non-anginal Pain",
         "restingBP": 152,
         "cholesterol": 212,
-        "maxHeartRate": 150
+        "highFastingSugar": "No",
+        "restingEcg": "Left ventricular hypertrophy",
+        "maxHeartRate": 150,
+        "exerciseAngina": "No",
+        "stDepression": 0.8,
+        "stSlope": "Flat",
+        "majorVessels": 0,
+        "thal": "Reversible defect"
       },
       "label": "heart disease"
     }

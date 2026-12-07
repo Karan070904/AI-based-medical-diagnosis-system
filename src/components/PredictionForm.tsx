@@ -4,6 +4,7 @@ import { DiseaseInfo, Prediction } from '../lib/supabase';
 import { loadSamples, SampleSet } from '../data/samples';
 import type { InputData } from '../data/types';
 import { createPrediction } from '../services/diseaseService';
+import ModelReport from './ModelReport';
 
 interface PredictionFormProps {
   disease: DiseaseInfo;
@@ -62,10 +63,7 @@ export default function PredictionForm({ disease, onBack, onResult }: Prediction
         <div className="bg-gradient-to-r from-blue-600 to-cyan-600 px-8 py-6 text-white">
           <h2 className="text-3xl font-bold mb-2">{disease.name}</h2>
           <p className="text-blue-100">{disease.description}</p>
-          <div className="mt-3 inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm rounded-full px-4 py-1 text-sm">
-            <div className="w-2 h-2 bg-green-400 rounded-full" />
-            <span>{disease.accuracy}% Accuracy</span>
-          </div>
+          <p className="mt-3 rounded-lg bg-white/15 px-4 py-2 text-sm">{disease.population}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="p-8">
@@ -118,6 +116,7 @@ export default function PredictionForm({ disease, onBack, onResult }: Prediction
                     placeholder={`Enter ${field.label.toLowerCase()}`}
                   />
                 )}
+                {field.hint && <p className="text-xs text-gray-500">{field.hint}</p>}
               </div>
             ))}
           </div>
@@ -137,6 +136,10 @@ export default function PredictionForm({ disease, onBack, onResult }: Prediction
             )}
           </button>
         </form>
+      </div>
+
+      <div className="mt-6">
+        <ModelReport disease={disease} />
       </div>
     </div>
   );

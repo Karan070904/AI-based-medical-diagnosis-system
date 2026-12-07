@@ -1,0 +1,384 @@
+[
+  {
+    "id": "breast_cancer",
+    "disease_type": "breast_cancer",
+    "name": "Breast Cancer",
+    "description": "Malignant or benign, from measurements of a fine needle aspirate",
+    "population": "Needs cell measurements from a lab image of a biopsy sample, not something a patient would know.",
+    "outcome": {
+      "datasetLabel": "malignant",
+      "flagged": "Looks malignant",
+      "clear": "Looks benign"
+    },
+    "input_fields": {
+      "fields": [
+        {
+          "name": "radiusMean",
+          "label": "Radius (mean)",
+          "type": "number"
+        },
+        {
+          "name": "textureMean",
+          "label": "Texture (mean)",
+          "type": "number"
+        },
+        {
+          "name": "perimeterMean",
+          "label": "Perimeter (mean)",
+          "type": "number"
+        },
+        {
+          "name": "areaMean",
+          "label": "Area (mean)",
+          "type": "number"
+        },
+        {
+          "name": "smoothnessMean",
+          "label": "Smoothness (mean)",
+          "type": "number"
+        },
+        {
+          "name": "compactnessMean",
+          "label": "Compactness (mean)",
+          "type": "number"
+        },
+        {
+          "name": "concavityMean",
+          "label": "Concavity (mean)",
+          "type": "number"
+        },
+        {
+          "name": "concavePointsMean",
+          "label": "Concave points (mean)",
+          "type": "number"
+        },
+        {
+          "name": "symmetryMean",
+          "label": "Symmetry (mean)",
+          "type": "number"
+        },
+        {
+          "name": "fractalDimensionMean",
+          "label": "Fractal dimension (mean)",
+          "type": "number"
+        },
+        {
+          "name": "radiusWorst",
+          "label": "Radius (worst)",
+          "type": "number"
+        },
+        {
+          "name": "textureWorst",
+          "label": "Texture (worst)",
+          "type": "number"
+        },
+        {
+          "name": "perimeterWorst",
+          "label": "Perimeter (worst)",
+          "type": "number"
+        },
+        {
+          "name": "areaWorst",
+          "label": "Area (worst)",
+          "type": "number"
+        },
+        {
+          "name": "smoothnessWorst",
+          "label": "Smoothness (worst)",
+          "type": "number"
+        },
+        {
+          "name": "compactnessWorst",
+          "label": "Compactness (worst)",
+          "type": "number"
+        },
+        {
+          "name": "concavityWorst",
+          "label": "Concavity (worst)",
+          "type": "number"
+        },
+        {
+          "name": "concavePointsWorst",
+          "label": "Concave points (worst)",
+          "type": "number"
+        },
+        {
+          "name": "symmetryWorst",
+          "label": "Symmetry (worst)",
+          "type": "number"
+        },
+        {
+          "name": "fractalDimensionWorst",
+          "label": "Fractal dimension (worst)",
+          "type": "number"
+        }
+      ]
+    }
+  },
+  {
+    "id": "diabetes",
+    "disease_type": "diabetes",
+    "name": "Diabetes",
+    "description": "Diabetes risk from routine health measurements",
+    "population": "Learned only from women of Pima heritage aged 21 and over. It should not be read as true for anyone else.",
+    "outcome": {
+      "datasetLabel": "diabetic",
+      "flagged": "Higher diabetes risk",
+      "clear": "Lower diabetes risk"
+    },
+    "input_fields": {
+      "fields": [
+        {
+          "name": "glucose",
+          "label": "Glucose (2h tolerance test)",
+          "type": "number",
+          "unit": "mg/dL",
+          "hint": "Enter 0 if not measured"
+        },
+        {
+          "name": "bmi",
+          "label": "BMI",
+          "type": "number",
+          "unit": "kg/m²",
+          "hint": "Enter 0 if not measured"
+        },
+        {
+          "name": "age",
+          "label": "Age",
+          "type": "number",
+          "unit": "years"
+        },
+        {
+          "name": "pregnancies",
+          "label": "Pregnancies",
+          "type": "number"
+        },
+        {
+          "name": "bloodPressure",
+          "label": "Diastolic blood pressure",
+          "type": "number",
+          "unit": "mm Hg",
+          "hint": "Enter 0 if not measured"
+        },
+        {
+          "name": "skinThickness",
+          "label": "Triceps skin fold",
+          "type": "number",
+          "unit": "mm",
+          "hint": "Enter 0 if not measured"
+        },
+        {
+          "name": "insulin",
+          "label": "Insulin (2h)",
+          "type": "number",
+          "unit": "µU/mL",
+          "hint": "Enter 0 if not measured"
+        },
+        {
+          "name": "dpf",
+          "label": "Diabetes pedigree function",
+          "type": "number",
+          "hint": "Family history score, usually 0.1 to 2.5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "heart_disease",
+    "disease_type": "heart_disease",
+    "name": "Heart Disease",
+    "description": "Heart disease risk from a cardiac work-up",
+    "population": "Learned from about 300 patients already referred for heart testing in Cleveland in the 1980s.",
+    "outcome": {
+      "datasetLabel": "heart disease",
+      "flagged": "Higher heart disease risk",
+      "clear": "Lower heart disease risk"
+    },
+    "input_fields": {
+      "fields": [
+        {
+          "name": "age",
+          "label": "Age",
+          "type": "number",
+          "unit": "years"
+        },
+        {
+          "name": "sex",
+          "label": "Sex",
+          "type": "select",
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "chestPain",
+          "label": "Chest pain type",
+          "type": "select",
+          "options": [
+            "Typical Angina",
+            "Atypical Angina",
+            "Non-anginal Pain",
+            "Asymptomatic"
+          ]
+        },
+        {
+          "name": "restingBP",
+          "label": "Resting blood pressure",
+          "type": "number",
+          "unit": "mm Hg"
+        },
+        {
+          "name": "cholesterol",
+          "label": "Cholesterol",
+          "type": "number",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "highFastingSugar",
+          "label": "Fasting blood sugar above 120 mg/dL",
+          "type": "select",
+          "options": [
+            "No",
+            "Yes"
+          ]
+        },
+        {
+          "name": "restingEcg",
+          "label": "Resting ECG",
+          "type": "select",
+          "options": [
+            "Normal",
+            "ST-T abnormality",
+            "Left ventricular hypertrophy"
+          ]
+        },
+        {
+          "name": "maxHeartRate",
+          "label": "Max heart rate",
+          "type": "number",
+          "unit": "bpm"
+        },
+        {
+          "name": "exerciseAngina",
+          "label": "Chest pain during exercise",
+          "type": "select",
+          "options": [
+            "No",
+            "Yes"
+          ]
+        },
+        {
+          "name": "stDepression",
+          "label": "ST depression during exercise",
+          "type": "number",
+          "unit": "mm"
+        },
+        {
+          "name": "stSlope",
+          "label": "ST slope at peak exercise",
+          "type": "select",
+          "options": [
+            "Upsloping",
+            "Flat",
+            "Downsloping"
+          ]
+        },
+        {
+          "name": "majorVessels",
+          "label": "Major vessels seen on fluoroscopy",
+          "type": "number",
+          "unit": "0 to 3"
+        },
+        {
+          "name": "thal",
+          "label": "Thallium stress test",
+          "type": "select",
+          "options": [
+            "Normal",
+            "Fixed defect",
+            "Reversible defect"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "liver_disease",
+    "disease_type": "liver_disease",
+    "name": "Liver Disease",
+    "description": "Liver patient or not, from a liver function blood test",
+    "population": "This model is barely better than always guessing \"patient\". Treat it as an example of a weak model.",
+    "outcome": {
+      "datasetLabel": "liver patient",
+      "flagged": "Resembles liver patients",
+      "clear": "Does not resemble liver patients"
+    },
+    "input_fields": {
+      "fields": [
+        {
+          "name": "age",
+          "label": "Age",
+          "type": "number",
+          "unit": "years"
+        },
+        {
+          "name": "gender",
+          "label": "Sex",
+          "type": "select",
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "totalBilirubin",
+          "label": "Total bilirubin",
+          "type": "number",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "directBilirubin",
+          "label": "Direct bilirubin",
+          "type": "number",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "alkalinePhosphotase",
+          "label": "Alkaline phosphatase",
+          "type": "number",
+          "unit": "IU/L"
+        },
+        {
+          "name": "sgpt",
+          "label": "SGPT (ALT)",
+          "type": "number",
+          "unit": "IU/L"
+        },
+        {
+          "name": "sgot",
+          "label": "SGOT (AST)",
+          "type": "number",
+          "unit": "IU/L"
+        },
+        {
+          "name": "totalProteins",
+          "label": "Total proteins",
+          "type": "number",
+          "unit": "g/dL"
+        },
+        {
+          "name": "albumin",
+          "label": "Albumin",
+          "type": "number",
+          "unit": "g/dL"
+        },
+        {
+          "name": "agRatio",
+          "label": "Albumin to globulin ratio",
+          "type": "number"
+        }
+      ]
+    }
+  }
+]
