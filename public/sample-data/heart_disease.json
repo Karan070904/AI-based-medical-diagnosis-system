@@ -1,0 +1,281 @@
+{
+  "source": "UCI Heart Disease (Cleveland)",
+  "fetchedAt": "2026-12-07T08:57:09.674Z",
+  "records": [
+    {
+      "values": {
+        "age": 63,
+        "sex": "Male",
+        "chestPain": "Typical Angina",
+        "restingBP": 145,
+        "cholesterol": 233,
+        "maxHeartRate": 150
+      },
+      "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 56,
+        "sex": "Male",
+        "chestPain": "Non-anginal Pain",
+        "restingBP": 130,
+        "cholesterol": 256,
+        "maxHeartRate": 142
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 60,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 130,
+        "cholesterol": 206,
+        "maxHeartRate": 132
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 43,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 120,
+        "cholesterol": 177,
+        "maxHeartRate": 120
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 65,
+        "sex": "Female",
+        "chestPain": "Non-anginal Pain",
+        "restingBP": 140,
+        "cholesterol": 417,
+        "maxHeartRate": 157
+      },
+      "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 51,
+        "sex": "Female",
+        "chestPain": "Asymptomatic",
+        "restingBP": 130,
+        "cholesterol": 305,
+        "maxHeartRate": 142
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 62,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 120,
+        "cholesterol": 267,
+        "maxHeartRate": 99
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 52,
+        "sex": "Male",
+        "chestPain": "Atypical Angina",
+        "restingBP": 120,
+        "cholesterol": 325,
+        "maxHeartRate": 172
+      },
+      "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 59,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 110,
+        "cholesterol": 239,
+        "maxHeartRate": 142
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 39,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 118,
+        "cholesterol": 219,
+        "maxHeartRate": 140
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 63,
+        "sex": "Female",
+        "chestPain": "Asymptomatic",
+        "restingBP": 150,
+        "cholesterol": 407,
+        "maxHeartRate": 154
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 51,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 140,
+        "cholesterol": 261,
+        "maxHeartRate": 186
+      },
+      "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 47,
+        "sex": "Male",
+        "chestPain": "Non-anginal Pain",
+        "restingBP": 108,
+        "cholesterol": 243,
+        "maxHeartRate": 152
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 58,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 125,
+        "cholesterol": 300,
+        "maxHeartRate": 171
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 45,
+        "sex": "Female",
+        "chestPain": "Atypical Angina",
+        "restingBP": 112,
+        "cholesterol": 160,
+        "maxHeartRate": 138
+      },
+      "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 56,
+        "sex": "Female",
+        "chestPain": "Asymptomatic",
+        "restingBP": 134,
+        "cholesterol": 409,
+        "maxHeartRate": 150
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 62,
+        "sex": "Female",
+        "chestPain": "Asymptomatic",
+        "restingBP": 138,
+        "cholesterol": 294,
+        "maxHeartRate": 106
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 58,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 128,
+        "cholesterol": 259,
+        "maxHeartRate": 130
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 64,
+        "sex": "Female",
+        "chestPain": "Asymptomatic",
+        "restingBP": 130,
+        "cholesterol": 303,
+        "maxHeartRate": 122
+      },
+      "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 52,
+        "sex": "Female",
+        "chestPain": "Non-anginal Pain",
+        "restingBP": 136,
+        "cholesterol": 196,
+        "maxHeartRate": 169
+      },
+      "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 49,
+        "sex": "Female",
+        "chestPain": "Asymptomatic",
+        "restingBP": 130,
+        "cholesterol": 269,
+        "maxHeartRate": 163
+      },
+      "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 43,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 115,
+        "cholesterol": 303,
+        "maxHeartRate": 181
+      },
+      "label": "no heart disease"
+    },
+    {
+      "values": {
+        "age": 52,
+        "sex": "Male",
+        "chestPain": "Asymptomatic",
+        "restingBP": 128,
+        "cholesterol": 204,
+        "maxHeartRate": 156
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 57,
+        "sex": "Male",
+        "chestPain": "Atypical Angina",
+        "restingBP": 154,
+        "cholesterol": 232,
+        "maxHeartRate": 164
+      },
+      "label": "heart disease"
+    },
+    {
+      "values": {
+        "age": 67,
+        "sex": "Male",
+        "chestPain": "Non-anginal Pain",
+        "restingBP": 152,
+        "cholesterol": 212,
+        "maxHeartRate": 150
+      },
+      "label": "heart disease"
+    }
+  ]
+}

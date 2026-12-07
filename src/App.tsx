@@ -6,6 +6,7 @@ import ImagePredictionForm from './components/ImagePredictionForm';
 import ResultDisplay from './components/ResultDisplay';
 import { DiseaseInfo, Prediction } from './lib/supabase';
 import { getDiseases } from './services/diseaseService';
+import { dataProvider } from './data';
 import { Loader2 } from 'lucide-react';
 
 type ViewType = 'home' | 'form' | 'result';
@@ -61,6 +62,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <div className="bg-amber-50 border-b border-amber-200 px-4 py-2 text-center text-sm text-amber-900">
+        {dataProvider.label}. Predictions are simulated, not from a trained model.
+      </div>
+
       {view === 'home' && (
         <>
           <Hero />

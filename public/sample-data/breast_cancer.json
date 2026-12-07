@@ -1,0 +1,281 @@
+{
+  "source": "UCI Breast Cancer Wisconsin (Diagnostic)",
+  "fetchedAt": "2026-12-07T08:57:10.402Z",
+  "records": [
+    {
+      "values": {
+        "radiusMean": 17.99,
+        "textureMean": 10.38,
+        "perimeterMean": 122.8,
+        "areaMean": 1001,
+        "smoothnessMean": 0.1184,
+        "compactnessMean": 0.2776
+      },
+      "label": "malignant"
+    },
+    {
+      "values": {
+        "radiusMean": 15.34,
+        "textureMean": 14.26,
+        "perimeterMean": 102.5,
+        "areaMean": 704.4,
+        "smoothnessMean": 0.1073,
+        "compactnessMean": 0.2135
+      },
+      "label": "malignant"
+    },
+    {
+      "values": {
+        "radiusMean": 18.65,
+        "textureMean": 17.6,
+        "perimeterMean": 123.7,
+        "areaMean": 1076,
+        "smoothnessMean": 0.1099,
+        "compactnessMean": 0.1686
+      },
+      "label": "malignant"
+    },
+    {
+      "values": {
+        "radiusMean": 9.029,
+        "textureMean": 17.33,
+        "perimeterMean": 58.79,
+        "areaMean": 250.5,
+        "smoothnessMean": 0.1066,
+        "compactnessMean": 0.1413
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 15.37,
+        "textureMean": 22.76,
+        "perimeterMean": 100.2,
+        "areaMean": 728.2,
+        "smoothnessMean": 0.092,
+        "compactnessMean": 0.1036
+      },
+      "label": "malignant"
+    },
+    {
+      "values": {
+        "radiusMean": 10.51,
+        "textureMean": 20.19,
+        "perimeterMean": 68.64,
+        "areaMean": 334.2,
+        "smoothnessMean": 0.1122,
+        "compactnessMean": 0.1303
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 11.71,
+        "textureMean": 16.67,
+        "perimeterMean": 74.72,
+        "areaMean": 423.6,
+        "smoothnessMean": 0.1051,
+        "compactnessMean": 0.06095
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 10.9,
+        "textureMean": 12.96,
+        "perimeterMean": 68.69,
+        "areaMean": 366.8,
+        "smoothnessMean": 0.07515,
+        "compactnessMean": 0.03718
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 15.7,
+        "textureMean": 20.31,
+        "perimeterMean": 101.2,
+        "areaMean": 766.6,
+        "smoothnessMean": 0.09597,
+        "compactnessMean": 0.08799
+      },
+      "label": "malignant"
+    },
+    {
+      "values": {
+        "radiusMean": 12.47,
+        "textureMean": 18.6,
+        "perimeterMean": 81.09,
+        "areaMean": 481.9,
+        "smoothnessMean": 0.09965,
+        "compactnessMean": 0.1058
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 15,
+        "textureMean": 15.51,
+        "perimeterMean": 97.45,
+        "areaMean": 684.5,
+        "smoothnessMean": 0.08371,
+        "compactnessMean": 0.1096
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 20.94,
+        "textureMean": 23.56,
+        "perimeterMean": 138.9,
+        "areaMean": 1364,
+        "smoothnessMean": 0.1007,
+        "compactnessMean": 0.1606
+      },
+      "label": "malignant"
+    },
+    {
+      "values": {
+        "radiusMean": 9.742,
+        "textureMean": 15.67,
+        "perimeterMean": 61.5,
+        "areaMean": 289.9,
+        "smoothnessMean": 0.09037,
+        "compactnessMean": 0.04689
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 13.77,
+        "textureMean": 13.27,
+        "perimeterMean": 88.06,
+        "areaMean": 582.7,
+        "smoothnessMean": 0.09198,
+        "compactnessMean": 0.06221
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 9.042,
+        "textureMean": 18.9,
+        "perimeterMean": 60.07,
+        "areaMean": 244.5,
+        "smoothnessMean": 0.09968,
+        "compactnessMean": 0.1972
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 9.606,
+        "textureMean": 16.84,
+        "perimeterMean": 61.64,
+        "areaMean": 280.5,
+        "smoothnessMean": 0.08481,
+        "compactnessMean": 0.09228
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 13.4,
+        "textureMean": 16.95,
+        "perimeterMean": 85.48,
+        "areaMean": 552.4,
+        "smoothnessMean": 0.07937,
+        "compactnessMean": 0.05696
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 12.21,
+        "textureMean": 14.09,
+        "perimeterMean": 78.78,
+        "areaMean": 462,
+        "smoothnessMean": 0.08108,
+        "compactnessMean": 0.07823
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 12.27,
+        "textureMean": 17.92,
+        "perimeterMean": 78.41,
+        "areaMean": 466.1,
+        "smoothnessMean": 0.08685,
+        "compactnessMean": 0.06526
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 20.18,
+        "textureMean": 19.54,
+        "perimeterMean": 133.8,
+        "areaMean": 1250,
+        "smoothnessMean": 0.1133,
+        "compactnessMean": 0.1489
+      },
+      "label": "malignant"
+    },
+    {
+      "values": {
+        "radiusMean": 13.38,
+        "textureMean": 30.72,
+        "perimeterMean": 86.34,
+        "areaMean": 557.2,
+        "smoothnessMean": 0.09245,
+        "compactnessMean": 0.07426
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 13.9,
+        "textureMean": 16.62,
+        "perimeterMean": 88.97,
+        "areaMean": 599.4,
+        "smoothnessMean": 0.06828,
+        "compactnessMean": 0.05319
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 15.04,
+        "textureMean": 16.74,
+        "perimeterMean": 98.73,
+        "areaMean": 689.4,
+        "smoothnessMean": 0.09883,
+        "compactnessMean": 0.1364
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 13.71,
+        "textureMean": 18.68,
+        "perimeterMean": 88.73,
+        "areaMean": 571,
+        "smoothnessMean": 0.09916,
+        "compactnessMean": 0.107
+      },
+      "label": "benign"
+    },
+    {
+      "values": {
+        "radiusMean": 10.32,
+        "textureMean": 16.35,
+        "perimeterMean": 65.31,
+        "areaMean": 324.9,
+        "smoothnessMean": 0.09434,
+        "compactnessMean": 0.04994
+      },
+      "label": "benign"
+    }
+  ]
+}

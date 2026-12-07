@@ -1,5 +1,6 @@
 import { CheckCircle, AlertCircle, Activity } from 'lucide-react';
 import { Prediction } from '../lib/supabase';
+import { dataProvider } from '../data';
 
 interface ResultDisplayProps {
   result: Prediction;
@@ -46,7 +47,7 @@ export default function ResultDisplay({ result, onNewPrediction }: ResultDisplay
                 <div className="text-sm text-gray-700 leading-relaxed">
                   <p className="font-semibold mb-2">Important Notice:</p>
                   <p>
-                    This prediction is based on machine learning models and should not replace professional medical advice.
+                    This result is simulated for demonstration and is not medical advice.
                     Please consult with a healthcare provider for proper diagnosis and treatment.
                   </p>
                 </div>
@@ -66,7 +67,7 @@ export default function ResultDisplay({ result, onNewPrediction }: ResultDisplay
       </div>
 
       <div className="mt-6 text-center text-sm text-gray-500">
-        <p>Prediction saved • {new Date(result.created_at).toLocaleDateString()}</p>
+        <p>{dataProvider.persists ? 'Prediction saved' : 'Not saved'} • {new Date(result.created_at).toLocaleDateString()}</p>
       </div>
     </div>
   );

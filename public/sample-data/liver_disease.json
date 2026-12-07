@@ -1,0 +1,306 @@
+{
+  "source": "UCI Indian Liver Patient Dataset",
+  "fetchedAt": "2026-12-07T08:57:10.646Z",
+  "records": [
+    {
+      "values": {
+        "age": 65,
+        "gender": "Female",
+        "totalBilirubin": 0.7,
+        "directBilirubin": 0.1,
+        "alkalinePhosphotase": 187,
+        "sgpt": 16,
+        "sgot": 18
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 40,
+        "gender": "Male",
+        "totalBilirubin": 1.9,
+        "directBilirubin": 1,
+        "alkalinePhosphotase": 231,
+        "sgpt": 16,
+        "sgot": 55
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 21,
+        "gender": "Male",
+        "totalBilirubin": 3.9,
+        "directBilirubin": 1.8,
+        "alkalinePhosphotase": 150,
+        "sgpt": 36,
+        "sgot": 27
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 60,
+        "gender": "Male",
+        "totalBilirubin": 0.8,
+        "directBilirubin": 0.2,
+        "alkalinePhosphotase": 215,
+        "sgpt": 24,
+        "sgot": 17
+      },
+      "label": "not a liver patient"
+    },
+    {
+      "values": {
+        "age": 60,
+        "gender": "Male",
+        "totalBilirubin": 5.8,
+        "directBilirubin": 2.7,
+        "alkalinePhosphotase": 204,
+        "sgpt": 220,
+        "sgot": 400
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 48,
+        "gender": "Male",
+        "totalBilirubin": 0.7,
+        "directBilirubin": 0.1,
+        "alkalinePhosphotase": 1630,
+        "sgpt": 74,
+        "sgot": 149
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 15,
+        "gender": "Male",
+        "totalBilirubin": 0.8,
+        "directBilirubin": 0.2,
+        "alkalinePhosphotase": 380,
+        "sgpt": 25,
+        "sgot": 66
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 39,
+        "gender": "Male",
+        "totalBilirubin": 1.9,
+        "directBilirubin": 0.9,
+        "alkalinePhosphotase": 180,
+        "sgpt": 42,
+        "sgot": 62
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 60,
+        "gender": "Male",
+        "totalBilirubin": 3.2,
+        "directBilirubin": 1.8,
+        "alkalinePhosphotase": 750,
+        "sgpt": 79,
+        "sgot": 145
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 45,
+        "gender": "Female",
+        "totalBilirubin": 0.9,
+        "directBilirubin": 0.3,
+        "alkalinePhosphotase": 189,
+        "sgpt": 23,
+        "sgot": 33
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 33,
+        "gender": "Male",
+        "totalBilirubin": 2,
+        "directBilirubin": 1.4,
+        "alkalinePhosphotase": 2110,
+        "sgpt": 48,
+        "sgot": 89
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 50,
+        "gender": "Male",
+        "totalBilirubin": 0.9,
+        "directBilirubin": 0.3,
+        "alkalinePhosphotase": 901,
+        "sgpt": 23,
+        "sgot": 17
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 48,
+        "gender": "Female",
+        "totalBilirubin": 1,
+        "directBilirubin": 1.4,
+        "alkalinePhosphotase": 144,
+        "sgpt": 18,
+        "sgot": 14
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 50,
+        "gender": "Male",
+        "totalBilirubin": 0.7,
+        "directBilirubin": 0.2,
+        "alkalinePhosphotase": 206,
+        "sgpt": 18,
+        "sgot": 17
+      },
+      "label": "not a liver patient"
+    },
+    {
+      "values": {
+        "age": 36,
+        "gender": "Female",
+        "totalBilirubin": 1.2,
+        "directBilirubin": 0.4,
+        "alkalinePhosphotase": 358,
+        "sgpt": 160,
+        "sgot": 90
+      },
+      "label": "not a liver patient"
+    },
+    {
+      "values": {
+        "age": 49,
+        "gender": "Female",
+        "totalBilirubin": 0.8,
+        "directBilirubin": 0.2,
+        "alkalinePhosphotase": 158,
+        "sgpt": 19,
+        "sgot": 15
+      },
+      "label": "not a liver patient"
+    },
+    {
+      "values": {
+        "age": 25,
+        "gender": "Female",
+        "totalBilirubin": 0.7,
+        "directBilirubin": 0.1,
+        "alkalinePhosphotase": 140,
+        "sgpt": 32,
+        "sgot": 25
+      },
+      "label": "not a liver patient"
+    },
+    {
+      "values": {
+        "age": 74,
+        "gender": "Male",
+        "totalBilirubin": 1,
+        "directBilirubin": 0.3,
+        "alkalinePhosphotase": 175,
+        "sgpt": 30,
+        "sgot": 32
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 55,
+        "gender": "Female",
+        "totalBilirubin": 8.2,
+        "directBilirubin": 3.9,
+        "alkalinePhosphotase": 1350,
+        "sgpt": 52,
+        "sgot": 65
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 42,
+        "gender": "Female",
+        "totalBilirubin": 0.7,
+        "directBilirubin": 0.2,
+        "alkalinePhosphotase": 152,
+        "sgpt": 35,
+        "sgot": 81
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 28,
+        "gender": "Female",
+        "totalBilirubin": 0.6,
+        "directBilirubin": 0.1,
+        "alkalinePhosphotase": 137,
+        "sgpt": 22,
+        "sgot": 16
+      },
+      "label": "not a liver patient"
+    },
+    {
+      "values": {
+        "age": 65,
+        "gender": "Male",
+        "totalBilirubin": 0.8,
+        "directBilirubin": 0.1,
+        "alkalinePhosphotase": 146,
+        "sgpt": 17,
+        "sgot": 29
+      },
+      "label": "not a liver patient"
+    },
+    {
+      "values": {
+        "age": 69,
+        "gender": "Male",
+        "totalBilirubin": 0.9,
+        "directBilirubin": 0.2,
+        "alkalinePhosphotase": 215,
+        "sgpt": 32,
+        "sgot": 24
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 46,
+        "gender": "Male",
+        "totalBilirubin": 15.8,
+        "directBilirubin": 7.2,
+        "alkalinePhosphotase": 227,
+        "sgpt": 67,
+        "sgot": 220
+      },
+      "label": "liver patient"
+    },
+    {
+      "values": {
+        "age": 26,
+        "gender": "Male",
+        "totalBilirubin": 42.8,
+        "directBilirubin": 19.7,
+        "alkalinePhosphotase": 390,
+        "sgpt": 75,
+        "sgot": 138
+      },
+      "label": "liver patient"
+    }
+  ]
+}

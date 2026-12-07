@@ -21,3 +21,6 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# private input files for the csv data plugin
+data-plugins/input/

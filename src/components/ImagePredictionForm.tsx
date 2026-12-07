@@ -3,6 +3,7 @@ import { ArrowLeft, Loader2, Scan, ChevronRight, Sparkles } from 'lucide-react';
 import { DiseaseInfo } from '../lib/supabase';
 import ImageUpload from './ImageUpload';
 import XrayAnalysis from './XrayAnalysis';
+import { analyzeImage } from '../services/diseaseService';
 
 interface ImagePredictionFormProps {
   disease: DiseaseInfo;
@@ -67,22 +68,7 @@ export default function ImagePredictionForm({ disease, onBack }: ImagePrediction
 
       setImageUrl(imageDataUrl);
 
-      const formData = new FormData();
-      formData.append('image', selectedImage);
-
-      const apiUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/analyze-xray`;
-
-      const response = await fetch(apiUrl, {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (!response.ok) {
-        throw new Error(`Analysis failed: ${response.status}`);
-      }
-
-      const result = await response.json();
-      setAnalysis(result);
+      setAnalysis(await analyzeImage(selectedImage));
     } catch (error) {
       alert(`Failed to analyze image: ${error instanceof Error ? error.message : 'Unknown error'}`);
     } finally {

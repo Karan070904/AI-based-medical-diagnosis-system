@@ -1,0 +1,289 @@
+[
+  {
+    "id": "breast_cancer",
+    "disease_type": "breast_cancer",
+    "name": "Breast Cancer Detection",
+    "description": "Early detection of breast cancer indicators",
+    "accuracy": 98.25,
+    "input_fields": {
+      "fields": [
+        {
+          "name": "radiusMean",
+          "label": "Radius Mean",
+          "type": "number"
+        },
+        {
+          "name": "textureMean",
+          "label": "Texture Mean",
+          "type": "number"
+        },
+        {
+          "name": "perimeterMean",
+          "label": "Perimeter Mean",
+          "type": "number"
+        },
+        {
+          "name": "areaMean",
+          "label": "Area Mean",
+          "type": "number"
+        },
+        {
+          "name": "smoothnessMean",
+          "label": "Smoothness Mean",
+          "type": "number"
+        },
+        {
+          "name": "compactnessMean",
+          "label": "Compactness Mean",
+          "type": "number"
+        }
+      ]
+    },
+    "supports_image": false,
+    "image_type": null
+  },
+  {
+    "id": "diabetes",
+    "disease_type": "diabetes",
+    "name": "Diabetes Prediction",
+    "description": "Predict diabetes risk using health metrics",
+    "accuracy": 98.25,
+    "input_fields": {
+      "fields": [
+        {
+          "name": "glucose",
+          "label": "Glucose Level",
+          "type": "number",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "bmi",
+          "label": "BMI",
+          "type": "number",
+          "unit": "kg/m²"
+        },
+        {
+          "name": "age",
+          "label": "Age",
+          "type": "number",
+          "unit": "years"
+        },
+        {
+          "name": "pregnancies",
+          "label": "Pregnancies",
+          "type": "number"
+        },
+        {
+          "name": "bloodPressure",
+          "label": "Blood Pressure",
+          "type": "number",
+          "unit": "mm Hg"
+        },
+        {
+          "name": "skinThickness",
+          "label": "Skin Thickness",
+          "type": "number",
+          "unit": "mm"
+        },
+        {
+          "name": "insulin",
+          "label": "Insulin",
+          "type": "number",
+          "unit": "µU/mL"
+        },
+        {
+          "name": "dpf",
+          "label": "Diabetes Pedigree Function",
+          "type": "number"
+        }
+      ]
+    },
+    "supports_image": false,
+    "image_type": null
+  },
+  {
+    "id": "heart_disease",
+    "disease_type": "heart_disease",
+    "name": "Heart Disease Prediction",
+    "description": "Assess cardiovascular disease risk",
+    "accuracy": 85.25,
+    "input_fields": {
+      "fields": [
+        {
+          "name": "age",
+          "label": "Age",
+          "type": "number",
+          "unit": "years"
+        },
+        {
+          "name": "sex",
+          "label": "Sex",
+          "type": "select",
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "chestPain",
+          "label": "Chest Pain Type",
+          "type": "select",
+          "options": [
+            "Typical Angina",
+            "Atypical Angina",
+            "Non-anginal Pain",
+            "Asymptomatic"
+          ]
+        },
+        {
+          "name": "restingBP",
+          "label": "Resting Blood Pressure",
+          "type": "number",
+          "unit": "mm Hg"
+        },
+        {
+          "name": "cholesterol",
+          "label": "Cholesterol",
+          "type": "number",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "maxHeartRate",
+          "label": "Max Heart Rate",
+          "type": "number",
+          "unit": "bpm"
+        }
+      ]
+    },
+    "supports_image": false,
+    "image_type": null
+  },
+  {
+    "id": "kidney_disease",
+    "disease_type": "kidney_disease",
+    "name": "Kidney Disease Prediction",
+    "description": "Detect chronic kidney disease risk",
+    "accuracy": 99,
+    "input_fields": {
+      "fields": [
+        {
+          "name": "age",
+          "label": "Age",
+          "type": "number",
+          "unit": "years"
+        },
+        {
+          "name": "bloodPressure",
+          "label": "Blood Pressure",
+          "type": "number",
+          "unit": "mm Hg"
+        },
+        {
+          "name": "specificGravity",
+          "label": "Specific Gravity",
+          "type": "number"
+        },
+        {
+          "name": "albumin",
+          "label": "Albumin",
+          "type": "number"
+        },
+        {
+          "name": "sugar",
+          "label": "Sugar",
+          "type": "number"
+        },
+        {
+          "name": "redBloodCells",
+          "label": "Red Blood Cells",
+          "type": "select",
+          "options": [
+            "Normal",
+            "Abnormal"
+          ]
+        },
+        {
+          "name": "pusCells",
+          "label": "Pus Cells",
+          "type": "select",
+          "options": [
+            "Normal",
+            "Abnormal"
+          ]
+        }
+      ]
+    },
+    "supports_image": false,
+    "image_type": null
+  },
+  {
+    "id": "liver_disease",
+    "disease_type": "liver_disease",
+    "name": "Liver Disease Detection",
+    "description": "Assess liver function and disease risk",
+    "accuracy": 78,
+    "input_fields": {
+      "fields": [
+        {
+          "name": "age",
+          "label": "Age",
+          "type": "number",
+          "unit": "years"
+        },
+        {
+          "name": "gender",
+          "label": "Gender",
+          "type": "select",
+          "options": [
+            "Male",
+            "Female"
+          ]
+        },
+        {
+          "name": "totalBilirubin",
+          "label": "Total Bilirubin",
+          "type": "number",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "directBilirubin",
+          "label": "Direct Bilirubin",
+          "type": "number",
+          "unit": "mg/dL"
+        },
+        {
+          "name": "alkalinePhosphotase",
+          "label": "Alkaline Phosphotase",
+          "type": "number",
+          "unit": "IU/L"
+        },
+        {
+          "name": "sgpt",
+          "label": "SGPT",
+          "type": "number",
+          "unit": "IU/L"
+        },
+        {
+          "name": "sgot",
+          "label": "SGOT",
+          "type": "number",
+          "unit": "IU/L"
+        }
+      ]
+    },
+    "supports_image": false,
+    "image_type": null
+  },
+  {
+    "id": "pneumonia",
+    "disease_type": "pneumonia",
+    "name": "Pneumonia Detection",
+    "description": "Analyze chest X-rays for pneumonia detection",
+    "accuracy": 95,
+    "input_fields": {
+      "fields": []
+    },
+    "supports_image": true,
+    "image_type": "xray"
+  }
+]
