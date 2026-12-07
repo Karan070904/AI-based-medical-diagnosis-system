@@ -21,3 +21,13 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# private input files for the csv data plugin
+data-plugins/input/
+
+# local database
+backend/data/
+
+# built by "npm run xray:setup"
+backend/xray/
+ml/.venv/

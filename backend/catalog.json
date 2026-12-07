@@ -1,0 +1,446 @@
+[
+  {
+    "id": "breast_cancer",
+    "disease_type": "breast_cancer",
+    "name": "Breast Cancer",
+    "description": "Malignant or benign, from measurements of a fine needle aspirate",
+    "population": "Needs cell measurements from a lab image of a biopsy sample, not something a patient would know.",
+    "outcome": {
+      "datasetLabel": "malignant",
+      "flagged": "Looks malignant",
+      "clear": "Looks benign"
+    },
+    "input_fields": {
+      "fields": [
+        {
+          "name": "radiusMean",
+          "label": "Radius (mean)",
+          "type": "number",
+          "group": "Average across the cells"
+        },
+        {
+          "name": "textureMean",
+          "label": "Texture (mean)",
+          "type": "number",
+          "group": "Average across the cells"
+        },
+        {
+          "name": "perimeterMean",
+          "label": "Perimeter (mean)",
+          "type": "number",
+          "group": "Average across the cells"
+        },
+        {
+          "name": "areaMean",
+          "label": "Area (mean)",
+          "type": "number",
+          "group": "Average across the cells"
+        },
+        {
+          "name": "smoothnessMean",
+          "label": "Smoothness (mean)",
+          "type": "number",
+          "group": "Average across the cells"
+        },
+        {
+          "name": "compactnessMean",
+          "label": "Compactness (mean)",
+          "type": "number",
+          "group": "Average across the cells"
+        },
+        {
+          "name": "concavityMean",
+          "label": "Concavity (mean)",
+          "type": "number",
+          "group": "Average across the cells"
+        },
+        {
+          "name": "concavePointsMean",
+          "label": "Concave points (mean)",
+          "type": "number",
+          "group": "Average across the cells"
+        },
+        {
+          "name": "symmetryMean",
+          "label": "Symmetry (mean)",
+          "type": "number",
+          "group": "Average across the cells"
+        },
+        {
+          "name": "fractalDimensionMean",
+          "label": "Fractal dimension (mean)",
+          "type": "number",
+          "group": "Average across the cells"
+        },
+        {
+          "name": "radiusWorst",
+          "label": "Radius (worst)",
+          "type": "number",
+          "group": "Worst (largest) values"
+        },
+        {
+          "name": "textureWorst",
+          "label": "Texture (worst)",
+          "type": "number",
+          "group": "Worst (largest) values"
+        },
+        {
+          "name": "perimeterWorst",
+          "label": "Perimeter (worst)",
+          "type": "number",
+          "group": "Worst (largest) values"
+        },
+        {
+          "name": "areaWorst",
+          "label": "Area (worst)",
+          "type": "number",
+          "group": "Worst (largest) values"
+        },
+        {
+          "name": "smoothnessWorst",
+          "label": "Smoothness (worst)",
+          "type": "number",
+          "group": "Worst (largest) values"
+        },
+        {
+          "name": "compactnessWorst",
+          "label": "Compactness (worst)",
+          "type": "number",
+          "group": "Worst (largest) values"
+        },
+        {
+          "name": "concavityWorst",
+          "label": "Concavity (worst)",
+          "type": "number",
+          "group": "Worst (largest) values"
+        },
+        {
+          "name": "concavePointsWorst",
+          "label": "Concave points (worst)",
+          "type": "number",
+          "group": "Worst (largest) values"
+        },
+        {
+          "name": "symmetryWorst",
+          "label": "Symmetry (worst)",
+          "type": "number",
+          "group": "Worst (largest) values"
+        },
+        {
+          "name": "fractalDimensionWorst",
+          "label": "Fractal dimension (worst)",
+          "type": "number",
+          "group": "Worst (largest) values"
+        }
+      ]
+    }
+  },
+  {
+    "id": "diabetes",
+    "disease_type": "diabetes",
+    "name": "Diabetes",
+    "description": "Diabetes risk from routine health measurements",
+    "population": "Learned only from women of Pima heritage aged 21 and over. It should not be read as true for anyone else.",
+    "outcome": {
+      "datasetLabel": "diabetic",
+      "flagged": "Higher diabetes risk",
+      "clear": "Lower diabetes risk"
+    },
+    "input_fields": {
+      "fields": [
+        {
+          "name": "bmi",
+          "label": "BMI",
+          "type": "number",
+          "unit": "kg/m²",
+          "hint": "Enter 0 if not measured",
+          "group": "Patient"
+        },
+        {
+          "name": "age",
+          "label": "Age",
+          "type": "number",
+          "unit": "years",
+          "group": "Patient"
+        },
+        {
+          "name": "pregnancies",
+          "label": "Pregnancies",
+          "type": "number",
+          "group": "Patient"
+        },
+        {
+          "name": "dpf",
+          "label": "Diabetes pedigree function",
+          "type": "number",
+          "hint": "Family history score, usually 0.1 to 2.5",
+          "group": "Patient"
+        },
+        {
+          "name": "glucose",
+          "label": "Glucose (2h tolerance test)",
+          "type": "number",
+          "unit": "mg/dL",
+          "hint": "Enter 0 if not measured",
+          "group": "Measurements"
+        },
+        {
+          "name": "bloodPressure",
+          "label": "Diastolic blood pressure",
+          "type": "number",
+          "unit": "mm Hg",
+          "hint": "Enter 0 if not measured",
+          "group": "Measurements"
+        },
+        {
+          "name": "skinThickness",
+          "label": "Triceps skin fold",
+          "type": "number",
+          "unit": "mm",
+          "hint": "Enter 0 if not measured",
+          "group": "Measurements"
+        },
+        {
+          "name": "insulin",
+          "label": "Insulin (2h)",
+          "type": "number",
+          "unit": "µU/mL",
+          "hint": "Enter 0 if not measured",
+          "group": "Measurements"
+        }
+      ]
+    }
+  },
+  {
+    "id": "heart_disease",
+    "disease_type": "heart_disease",
+    "name": "Heart Disease",
+    "description": "Heart disease risk from a cardiac work-up",
+    "population": "Learned from about 300 patients already referred for heart testing in Cleveland in the 1980s.",
+    "outcome": {
+      "datasetLabel": "heart disease",
+      "flagged": "Higher heart disease risk",
+      "clear": "Lower heart disease risk"
+    },
+    "input_fields": {
+      "fields": [
+        {
+          "name": "age",
+          "label": "Age",
+          "type": "number",
+          "unit": "years",
+          "group": "Patient"
+        },
+        {
+          "name": "sex",
+          "label": "Sex",
+          "type": "select",
+          "options": [
+            "Male",
+            "Female"
+          ],
+          "group": "Patient"
+        },
+        {
+          "name": "chestPain",
+          "label": "Chest pain type",
+          "type": "select",
+          "options": [
+            "Typical Angina",
+            "Atypical Angina",
+            "Non-anginal Pain",
+            "Asymptomatic"
+          ],
+          "group": "Patient"
+        },
+        {
+          "name": "restingBP",
+          "label": "Resting blood pressure",
+          "type": "number",
+          "unit": "mm Hg",
+          "group": "At rest"
+        },
+        {
+          "name": "cholesterol",
+          "label": "Cholesterol",
+          "type": "number",
+          "unit": "mg/dL",
+          "group": "At rest"
+        },
+        {
+          "name": "highFastingSugar",
+          "label": "Fasting blood sugar above 120 mg/dL",
+          "type": "select",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "group": "At rest"
+        },
+        {
+          "name": "restingEcg",
+          "label": "Resting ECG",
+          "type": "select",
+          "options": [
+            "Normal",
+            "ST-T abnormality",
+            "Left ventricular hypertrophy"
+          ],
+          "group": "At rest"
+        },
+        {
+          "name": "maxHeartRate",
+          "label": "Max heart rate",
+          "type": "number",
+          "unit": "bpm",
+          "group": "Exercise and imaging"
+        },
+        {
+          "name": "exerciseAngina",
+          "label": "Chest pain during exercise",
+          "type": "select",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "group": "Exercise and imaging"
+        },
+        {
+          "name": "stDepression",
+          "label": "ST depression during exercise",
+          "type": "number",
+          "unit": "mm",
+          "group": "Exercise and imaging"
+        },
+        {
+          "name": "stSlope",
+          "label": "ST slope at peak exercise",
+          "type": "select",
+          "options": [
+            "Upsloping",
+            "Flat",
+            "Downsloping"
+          ],
+          "group": "Exercise and imaging"
+        },
+        {
+          "name": "majorVessels",
+          "label": "Major vessels seen on fluoroscopy",
+          "type": "number",
+          "unit": "0 to 3",
+          "group": "Exercise and imaging"
+        },
+        {
+          "name": "thal",
+          "label": "Thallium stress test",
+          "type": "select",
+          "options": [
+            "Normal",
+            "Fixed defect",
+            "Reversible defect"
+          ],
+          "group": "Exercise and imaging"
+        }
+      ]
+    }
+  },
+  {
+    "id": "kidney_disease",
+    "disease_type": "kidney_disease",
+    "name": "Kidney Disease",
+    "description": "Chronic kidney disease, from blood and urine tests",
+    "population": "400 records from one hospital in India. The sick and healthy groups in this data are unusually easy to tell apart, so expect far worse in real use.",
+    "outcome": {
+      "datasetLabel": "chronic kidney disease",
+      "flagged": "Resembles kidney disease",
+      "clear": "Does not resemble kidney disease"
+    },
+    "input_fields": {
+      "fields": [
+        {
+          "name": "age",
+          "label": "Age",
+          "type": "number",
+          "unit": "years",
+          "group": "Patient"
+        },
+        {
+          "name": "bloodPressure",
+          "label": "Diastolic blood pressure",
+          "type": "number",
+          "unit": "mm Hg",
+          "group": "Patient"
+        },
+        {
+          "name": "hypertension",
+          "label": "High blood pressure diagnosed",
+          "type": "select",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "group": "History"
+        },
+        {
+          "name": "diabetes",
+          "label": "Diabetes diagnosed",
+          "type": "select",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "group": "History"
+        },
+        {
+          "name": "specificGravity",
+          "label": "Urine specific gravity",
+          "type": "number",
+          "group": "Urine test",
+          "hint": "Usually 1.005 to 1.025"
+        },
+        {
+          "name": "albumin",
+          "label": "Urine albumin",
+          "type": "number",
+          "group": "Urine test",
+          "hint": "Dipstick grade, 0 to 5"
+        },
+        {
+          "name": "sugar",
+          "label": "Urine sugar",
+          "type": "number",
+          "group": "Urine test",
+          "hint": "Dipstick grade, 0 to 5"
+        },
+        {
+          "name": "bloodGlucose",
+          "label": "Random blood glucose",
+          "type": "number",
+          "unit": "mg/dL",
+          "group": "Blood test"
+        },
+        {
+          "name": "bloodUrea",
+          "label": "Blood urea",
+          "type": "number",
+          "unit": "mg/dL",
+          "group": "Blood test"
+        },
+        {
+          "name": "serumCreatinine",
+          "label": "Serum creatinine",
+          "type": "number",
+          "unit": "mg/dL",
+          "group": "Blood test"
+        },
+        {
+          "name": "haemoglobin",
+          "label": "Haemoglobin",
+          "type": "number",
+          "unit": "g/dL",
+          "group": "Blood test"
+        }
+      ]
+    }
+  }
+]
