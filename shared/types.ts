@@ -1,6 +1,6 @@
 // The API contract, used by both the frontend and the backend.
 
-export type DiseaseType = 'diabetes' | 'heart_disease' | 'breast_cancer' | 'liver_disease';
+export type DiseaseType = 'diabetes' | 'heart_disease' | 'breast_cancer' | 'kidney_disease';
 
 export type InputData = Record<string, string | number>;
 
@@ -52,11 +52,48 @@ export interface Estimate {
   missing: string[];
 }
 
+/** Side of the square grayscale image the X-ray model reads, in pixels. */
+export const XRAY_SIZE = 224;
+
+export interface Box {
+  /** All four are fractions of the picture, 0 to 1. */
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface Finding {
+  condition: string;
+  /** 0-100, where 50 is the model's decision point. Not a probability. */
+  score: number;
+  /** Published test AUC on NIH data, if there is one. */
+  auc: number | null;
+  /** Where in the picture the score came from, for conditions at or above 50. */
+  box: Box | null;
+}
+
+/** GET /api/xray */
+export interface XrayInfo {
+  available: boolean;
+  conditions: { name: string; auc: number | null }[];
+}
+
+/** POST /api/xray/analyse */
+export interface XrayResult {
+  findings: Finding[];
+  notes: string[];
+  milliseconds: number;
+}
+
 export interface SavedPrediction {
   id: string;
-  disease_type: DiseaseType;
+  disease_type: DiseaseType | 'chest_xray';
   input_data: InputData;
   prediction_result: string;
   confidence: number;
   created_at: string;
+  /** X-ray records only: the grayscale pixels (base64) and what was found. */
+  image?: string;
+  findings?: Finding[];
 }

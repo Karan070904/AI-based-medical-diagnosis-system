@@ -1,0 +1,4 @@
+# Only needed once, to convert the chest X-ray model (npm run xray:setup).
+torch
+torchxrayvision
+onnx

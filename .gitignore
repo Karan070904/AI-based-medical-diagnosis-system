@@ -27,3 +27,7 @@ data-plugins/input/
 
 # local database
 backend/data/
+
+# built by "npm run xray:setup"
+backend/xray/
+ml/.venv/

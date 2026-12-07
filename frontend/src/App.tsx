@@ -5,6 +5,7 @@ import { api } from './api';
 import History from './components/History';
 import Home from './components/Home';
 import Workspace from './components/Workspace';
+import Xray from './components/Xray';
 
 const currentRoute = () => window.location.hash.replace(/^#\/?/, '');
 
@@ -61,6 +62,9 @@ export default function App() {
                 {d.name}
               </NavLink>
             ))}
+            <NavLink href="#/chest_xray" active={route === 'chest_xray'}>
+              Lung X-ray
+            </NavLink>
             <NavLink href="#/history" active={route === 'history'}>
               Saved
             </NavLink>
@@ -73,6 +77,8 @@ export default function App() {
           <p className="py-24 text-center text-stone-500">Loading…</p>
         ) : diseases.length === 0 ? (
           <p className="py-24 text-center text-stone-600">The server could not be reached. Start it, then reload the page.</p>
+        ) : route === 'chest_xray' ? (
+          <Xray />
         ) : route === 'history' ? (
           <History models={diseases} />
         ) : disease ? (
@@ -85,11 +91,11 @@ export default function App() {
       <footer className="border-t border-stone-200">
         <div className="mx-auto max-w-6xl px-4 py-6 text-xs text-stone-500 sm:px-6">
           <p>
-            Small statistical models trained on old public datasets, for education only. Not medical advice or a
+            Models trained on public datasets, for education only. Not medical advice or a
             diagnosis.
           </p>
           <p className="mt-1">
-            Values are sent to this app's server to calculate an estimate. They are stored only when you press Save.
+            Values and X-rays are sent to this app's server to be analysed. They are stored only when you press Save.
           </p>
         </div>
       </footer>

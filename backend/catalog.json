@@ -345,15 +345,15 @@
     }
   },
   {
-    "id": "liver_disease",
-    "disease_type": "liver_disease",
-    "name": "Liver Disease",
-    "description": "Liver patient or not, from a liver function blood test",
-    "population": "This model is barely better than always guessing \"patient\". Treat it as an example of a weak model.",
+    "id": "kidney_disease",
+    "disease_type": "kidney_disease",
+    "name": "Kidney Disease",
+    "description": "Chronic kidney disease, from blood and urine tests",
+    "population": "400 records from one hospital in India. The sick and healthy groups in this data are unusually easy to tell apart, so expect far worse in real use.",
     "outcome": {
-      "datasetLabel": "liver patient",
-      "flagged": "Resembles liver patients",
-      "clear": "Does not resemble liver patients"
+      "datasetLabel": "chronic kidney disease",
+      "flagged": "Resembles kidney disease",
+      "clear": "Does not resemble kidney disease"
     },
     "input_fields": {
       "fields": [
@@ -365,69 +365,80 @@
           "group": "Patient"
         },
         {
-          "name": "gender",
-          "label": "Sex",
-          "type": "select",
-          "options": [
-            "Male",
-            "Female"
-          ],
+          "name": "bloodPressure",
+          "label": "Diastolic blood pressure",
+          "type": "number",
+          "unit": "mm Hg",
           "group": "Patient"
         },
         {
-          "name": "totalBilirubin",
-          "label": "Total bilirubin",
-          "type": "number",
-          "unit": "mg/dL",
-          "group": "Bilirubin and enzymes"
+          "name": "hypertension",
+          "label": "High blood pressure diagnosed",
+          "type": "select",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "group": "History"
         },
         {
-          "name": "directBilirubin",
-          "label": "Direct bilirubin",
-          "type": "number",
-          "unit": "mg/dL",
-          "group": "Bilirubin and enzymes"
+          "name": "diabetes",
+          "label": "Diabetes diagnosed",
+          "type": "select",
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "group": "History"
         },
         {
-          "name": "alkalinePhosphotase",
-          "label": "Alkaline phosphatase",
+          "name": "specificGravity",
+          "label": "Urine specific gravity",
           "type": "number",
-          "unit": "IU/L",
-          "group": "Bilirubin and enzymes"
-        },
-        {
-          "name": "sgpt",
-          "label": "SGPT (ALT)",
-          "type": "number",
-          "unit": "IU/L",
-          "group": "Bilirubin and enzymes"
-        },
-        {
-          "name": "sgot",
-          "label": "SGOT (AST)",
-          "type": "number",
-          "unit": "IU/L",
-          "group": "Bilirubin and enzymes"
-        },
-        {
-          "name": "totalProteins",
-          "label": "Total proteins",
-          "type": "number",
-          "unit": "g/dL",
-          "group": "Proteins"
+          "group": "Urine test",
+          "hint": "Usually 1.005 to 1.025"
         },
         {
           "name": "albumin",
-          "label": "Albumin",
+          "label": "Urine albumin",
           "type": "number",
-          "unit": "g/dL",
-          "group": "Proteins"
+          "group": "Urine test",
+          "hint": "Dipstick grade, 0 to 5"
         },
         {
-          "name": "agRatio",
-          "label": "Albumin to globulin ratio",
+          "name": "sugar",
+          "label": "Urine sugar",
           "type": "number",
-          "group": "Proteins"
+          "group": "Urine test",
+          "hint": "Dipstick grade, 0 to 5"
+        },
+        {
+          "name": "bloodGlucose",
+          "label": "Random blood glucose",
+          "type": "number",
+          "unit": "mg/dL",
+          "group": "Blood test"
+        },
+        {
+          "name": "bloodUrea",
+          "label": "Blood urea",
+          "type": "number",
+          "unit": "mg/dL",
+          "group": "Blood test"
+        },
+        {
+          "name": "serumCreatinine",
+          "label": "Serum creatinine",
+          "type": "number",
+          "unit": "mg/dL",
+          "group": "Blood test"
+        },
+        {
+          "name": "haemoglobin",
+          "label": "Haemoglobin",
+          "type": "number",
+          "unit": "g/dL",
+          "group": "Blood test"
         }
       ]
     }

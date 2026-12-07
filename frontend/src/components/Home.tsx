@@ -3,7 +3,7 @@ import type { ModelSummary } from '../../../shared/types';
 import { percent, summarise } from './quality';
 
 const steps = [
-  ['Enter test results', 'Type the values or drag the sliders. The estimate appears once every field is filled.'],
+  ['Enter results or an X-ray', 'Type test values and drag the sliders, or upload a chest X-ray.'],
   ['See what moved it', 'Every estimate lists the inputs that pushed it up or down, and by how much.'],
   ['Check the misses', 'Each model reports the cases it missed and the false alarms it raised.'],
 ];
@@ -16,8 +16,8 @@ export default function Home({ diseases }: { diseases: ModelSummary[] }) {
           Disease risk models <span className="block text-stone-400">that show their work.</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg text-stone-600">
-          Four small models trained on public medical datasets. Some are good, one is not, and the app tells you
-          which.
+          Four models for test results and one for chest X-rays, all built on public medical data. Each one shows
+          how far to trust it.
         </p>
       </section>
 
@@ -61,6 +61,19 @@ export default function Home({ diseases }: { diseases: ModelSummary[] }) {
             </a>
           );
         })}
+        <a
+          href="#/chest_xray"
+          className="group rounded-3xl bg-stone-900 p-6 text-white transition hover:-translate-y-0.5 sm:col-span-2 sm:p-8"
+        >
+          <span className="text-sm tabular-nums text-stone-400">0{diseases.length + 1}</span>
+          <h2 className="mt-4 flex items-center gap-2 text-2xl font-semibold tracking-tight">
+            Lung X-ray
+            <ArrowUpRight className="h-5 w-5 text-stone-400 transition group-hover:text-white" />
+          </h2>
+          <p className="mt-1 max-w-xl text-sm text-stone-300">
+            Upload a chest X-ray to score pneumonia, effusion, atelectasis and more, and see where each score came from.
+          </p>
+        </a>
       </section>
 
       <section className="grid gap-8 py-16 sm:grid-cols-3">

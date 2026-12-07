@@ -47,17 +47,24 @@ const datasets = {
       label: r[1] === 'M' ? 'malignant' : 'benign',
     }),
   },
-  liver_disease: {
-    label: 'UCI Indian Liver Patient Dataset',
-    url: `${UCI}/00225/Indian%20Liver%20Patient%20Dataset%20(ILPD).csv`,
-    map: (r) => ({
-      values: {
-        age: num(r[0]), gender: r[1], totalBilirubin: num(r[2]), directBilirubin: num(r[3]),
-        alkalinePhosphotase: num(r[4]), sgpt: num(r[5]), sgot: num(r[6]),
-        totalProteins: num(r[7]), albumin: num(r[8]), agRatio: num(r[9]),
-      },
-      label: r[10] === '1' ? 'liver patient' : 'not a liver patient',
-    }),
+  kidney_disease: {
+    label: 'UCI Chronic Kidney Disease dataset',
+    url: 'https://archive.ics.uci.edu/static/public/336/data.csv',
+    header: true,
+    // Many measurements are missing; they stay blank and training fills them with the median.
+    keepIncomplete: true,
+    map: (r) => {
+      const n = (i) => num(r[i]) ?? '';
+      const yesNo = (i) => pick(r[i], { yes: 'Yes', no: 'No' }) ?? '';
+      return {
+        values: {
+          age: n(0), bloodPressure: n(1), specificGravity: n(2), albumin: n(3), sugar: n(4),
+          bloodGlucose: n(9), bloodUrea: n(10), serumCreatinine: n(11), haemoglobin: n(14),
+          hypertension: yesNo(18), diabetes: yesNo(19),
+        },
+        label: r[24] === 'ckd' ? 'chronic kidney disease' : 'no kidney disease',
+      };
+    },
   },
 };
 
@@ -69,6 +76,8 @@ export default {
     if (!dataset) throw new Error('no public dataset configured for this disease');
     const response = await fetch(dataset.url, { signal: AbortSignal.timeout(30_000) });
     if (!response.ok) throw new Error(`HTTP ${response.status} from ${dataset.url}`);
-    return parseCsv(await response.text()).map(dataset.map).filter(complete);
+    const rows = parseCsv(await response.text()).slice(dataset.header ? 1 : 0);
+    const records = rows.map(dataset.map);
+    return dataset.keepIncomplete ? records : records.filter(complete);
   },
 };

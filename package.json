@@ -17,7 +17,8 @@
     "test": "npm run test -w backend",
     "typecheck": "npm run typecheck --workspaces",
     "lint": "eslint .",
-    "train": "node ml/train.mjs"
+    "train": "node ml/train.mjs",
+    "xray:setup": "node ml/setup-xray.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.1",

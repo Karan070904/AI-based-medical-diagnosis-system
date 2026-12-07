@@ -1,5 +1,13 @@
 // The only file that talks to the backend.
-import type { DiseaseType, Estimate, InputData, ModelSummary, SavedPrediction } from '../../shared/types';
+import type {
+  DiseaseType,
+  Estimate,
+  InputData,
+  ModelSummary,
+  SavedPrediction,
+  XrayInfo,
+  XrayResult,
+} from '../../shared/types';
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(`/api${path}`, {
@@ -17,6 +25,13 @@ export const api = {
   models: () => request<ModelSummary[]>('/models'),
   estimate: (type: DiseaseType, values: InputData, signal: AbortSignal) =>
     request<Estimate>(`/models/${type}/estimate`, { method: 'POST', body: JSON.stringify({ values }), signal }),
+  xrayInfo: () => request<XrayInfo>('/xray'),
+  analyse: (pixels: string) => request<XrayResult>('/xray/analyse', { method: 'POST', body: JSON.stringify({ pixels }) }),
+  saveXray: (pixels: string) =>
+    request<SavedPrediction>('/predictions', {
+      method: 'POST',
+      body: JSON.stringify({ disease_type: 'chest_xray', pixels }),
+    }),
   history: () => request<SavedPrediction[]>('/predictions'),
   save: (disease_type: DiseaseType, values: InputData) =>
     request<SavedPrediction>('/predictions', { method: 'POST', body: JSON.stringify({ disease_type, values }) }),

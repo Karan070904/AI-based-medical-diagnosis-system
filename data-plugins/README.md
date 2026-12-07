@@ -32,6 +32,6 @@ retraining.
 
 ## Dataset credits
 
-UCI Machine Learning Repository (Heart Disease, Breast Cancer Wisconsin Diagnostic, Indian Liver
-Patient) and the Pima Indians Diabetes dataset (mirror: github.com/jbrownlee/Datasets).
+UCI Machine Learning Repository (Heart Disease, Breast Cancer Wisconsin Diagnostic, Chronic Kidney
+Disease) and the Pima Indians Diabetes dataset (mirror: github.com/jbrownlee/Datasets).
 Check each dataset's licence before reusing it.

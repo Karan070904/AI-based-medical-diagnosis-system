@@ -4,6 +4,7 @@ import express, { type ErrorRequestHandler, type RequestHandler } from 'express'
 import type { Store } from './db.ts';
 import { estimate, hasModel, summaries, validate } from './models.ts';
 import { currentOwner, ensureOwner } from './visitor.ts';
+import { analyse, decodePixels, xrayInfo } from './xray.ts';
 
 const frontend = fileURLToPath(new URL('../../frontend/dist', import.meta.url));
 
@@ -30,7 +31,7 @@ export function createApp(store: Store, { requestsPerMinute = 600 } = {}) {
   });
 
   const api = express.Router();
-  api.use(rateLimit(requestsPerMinute, 60_000), express.json({ limit: '20kb' }), (_req, res, next) => {
+  api.use(rateLimit(requestsPerMinute, 60_000), express.json({ limit: '100kb' }), (_req, res, next) => {
     res.set('Cache-Control', 'no-store');
     next();
   });
@@ -46,13 +47,44 @@ export function createApp(store: Store, { requestsPerMinute = 600 } = {}) {
     res.json(estimate(type, checked.values));
   });
 
+  const noModel = { error: 'The X-ray model is not installed. Run "npm run xray:setup".' };
+  const badImage = { error: 'pixels must be a 224 by 224 grayscale image' };
+
+  api.get('/xray', (_req, res) => void res.json(xrayInfo));
+
+  // Reading an image costs far more than scoring a form, so it has its own, lower limit.
+  api.post('/xray/analyse', rateLimit(30, 60_000), async (req, res) => {
+    if (!xrayInfo.available) return void res.status(503).json(noModel);
+    const pixels = decodePixels(req.body?.pixels);
+    if (!pixels) return void res.status(400).json(badImage);
+    res.json(await analyse(pixels));
+  });
+
   api.get('/predictions', (req, res) => {
     const owner = currentOwner(req);
     res.json(owner ? store.list(owner) : []);
   });
 
-  api.post('/predictions', (req, res) => {
+  api.post('/predictions', async (req, res) => {
     const type = String(req.body?.disease_type);
+    if (type === 'chest_xray') {
+      if (!xrayInfo.available) return void res.status(503).json(noModel);
+      const pixels = decodePixels(req.body?.pixels);
+      if (!pixels) return void res.status(400).json(badImage);
+      const { findings } = await analyse(pixels);
+      const flagged = findings.filter((f) => f.score >= 50);
+      const saved = store.save(ensureOwner(req, res), {
+        disease_type: type,
+        input_data: {},
+        prediction_result: flagged.length
+          ? `Above the decision point: ${flagged.slice(0, 3).map((f) => f.condition).join(', ')}`
+          : 'Nothing above the decision point',
+        confidence: findings[0].score,
+        image: pixels.toString('base64'),
+        findings,
+      });
+      return void res.status(201).json(saved);
+    }
     if (!hasModel(type)) return void res.status(404).json({ error: 'Unknown model' });
     const checked = validate(type, req.body?.values);
     if ('error' in checked) return void res.status(400).json(checked);
