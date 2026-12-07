@@ -11,6 +11,11 @@ missing (through `winget`; Windows may ask you to agree), installs the packages,
 X-ray model, builds the app and opens it. It needs internet and a few GB of free space. Later, double-click
 **`start.bat`**.
 
+## Try it with sample data
+
+[`samples/`](samples/README.md) has real public records to type into each form and one real chest X-ray to
+upload.
+
 ## Test result models
 
 Accuracy on records the model did not train on (5-fold cross-validation, repeated 5 times):
@@ -94,6 +99,7 @@ frontend/ (React)  --  /api  -->  backend/ (Express)  -->  SQLite (backend/data/
 | `shared/` | API types and the scoring code used by the backend and by training |
 | `ml/` | Training and evaluation |
 | `data-plugins/` | Swappable training data sources |
+| `samples/` | Records and an X-ray to try the app with |
 | `scripts/` | Windows setup and start |
 
 ## API
@@ -129,6 +135,7 @@ This starts the API on port 3001 and the interface on http://localhost:5173.
 | `npm run typecheck`, `npm run lint` | Checks |
 | `npm run build` then `npm start` | Production: one server serves the interface and the API |
 | `npm run train` | Downloads the public datasets, retrains, prints the scores, writes `backend/models/*.json` |
+| `npm run samples` | Rebuilds the sample tables from the public datasets |
 
 Settings (environment variables): `PORT` (default 3001), `DATABASE_PATH` (default `backend/data/app.db`),
 `NODE_ENV=production` (marks the cookie Secure, so serve it over HTTPS).

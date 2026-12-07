@@ -18,7 +18,8 @@
     "typecheck": "npm run typecheck --workspaces",
     "lint": "eslint .",
     "train": "node ml/train.mjs",
-    "xray:setup": "node ml/setup-xray.mjs"
+    "xray:setup": "node ml/setup-xray.mjs",
+    "samples": "node ml/make-samples.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.9.1",
